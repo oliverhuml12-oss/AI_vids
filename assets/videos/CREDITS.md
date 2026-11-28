@@ -1,6 +1,6 @@
 # Placeholder video credits
 
-The placeholder ad loops (`ad-*`) and hero loop are slow camera moves over photos from Unsplash (free to use, Unsplash License). Replace them with real ads.
+The placeholder ad loops (`ad-*`) are slow camera moves over photos from Unsplash (free to use, Unsplash License). Replace them with real ads.
 
 | picsum id | Photographer | Source |
 |---|---|---|
@@ -12,6 +12,5 @@ The placeholder ad loops (`ad-*`) and hero loop are slow camera moves over photo
 | 395 | Dogancan Ozturan | https://unsplash.com/photos/94taEmdowRw |
 | 452 | Desi Mendoza | https://unsplash.com/photos/CuSHBGBdXc0 |
 | 21 | Alejandro Escamilla | https://unsplash.com/photos/jVb0mSn0LbE |
-| 1059 | Clark Street Mercantile | https://unsplash.com/photos/vC-GqGbakJo |
 
 `candle-1`, `candle-2` (Wood Cabin candles), `autoskola` (driving school) and `pivo` (Pivo Dva beer) are real ads, not placeholders.

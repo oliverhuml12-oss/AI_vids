@@ -2,11 +2,8 @@
    CONFIG — swap in real files when they're ready
    ========================================================= */
 
-// AI presenter video for the hero. Empty = placeholder photo.
-const HERO_VIDEO = "assets/videos/presenter.mp4";               // 16:9 desktop version
-const HERO_VIDEO_MOBILE = "assets/videos/presenter-mobile.mp4"; // 9:16 phone version
-const HERO_POSTER = "assets/videos/presenter.jpg";
-const HERO_POSTER_MOBILE = "assets/videos/presenter-mobile.jpg";
+// Hero video: set in index.html (#heroPlayer). Desktop file + smaller phone file, both with audio.
+// Remove the "keep-wide" class on #heroVideo if you add a 9:16 phone version.
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -110,33 +107,54 @@ function schedulePaint() {
 }
 
 // ---------- Hero video ----------
-const mobileQuery = window.matchMedia("(orientation: portrait) and (max-width: 820px)");
-if (HERO_VIDEO || HERO_VIDEO_MOBILE) {
-  const wrap = document.getElementById("heroVideo");
-  const btn = wrap.querySelector(".play");
-  const v = document.createElement("video");
-  v.playsInline = true;
-  v.setAttribute("playsinline", "");
-  v.preload = isLite ? "none" : "metadata";
-  v.setAttribute("aria-label", "Intro video");
-  const pickSource = () => {
-    const src = (mobileQuery.matches ? HERO_VIDEO_MOBILE : HERO_VIDEO) || HERO_VIDEO || HERO_VIDEO_MOBILE;
-    if (v.getAttribute("src") !== src) {
-      v.poster = (mobileQuery.matches ? HERO_POSTER_MOBILE : HERO_POSTER) || "";
-      v.src = src; btn.style.opacity = "1";
-    }
+// Autoplays on load. We try WITH sound first; browsers usually block that until the
+// visitor interacts, so it falls back to muted. The bottom-right button toggles sound,
+// and the visitor's first click/tap/key anywhere turns sound on (unless they muted it).
+(function hero() {
+  const v = document.getElementById("heroPlayer");
+  const btn = document.getElementById("soundBtn");
+  if (!v || !btn) return;
+  let userMuted = false;
+
+  const render = () => {
+    const on = !v.muted && !v.paused;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Mute" : "Turn sound on");
   };
-  wrap.prepend(v);
-  const ph = wrap.querySelector(".hero-photo-wrap");
-  if (ph) ph.remove();
-  pickSource();
-  onMedia(mobileQuery, pickSource);
-  btn.addEventListener("click", () => {
-    if (v.paused) { v.play(); btn.style.opacity = "0"; }
-    else { v.pause(); btn.style.opacity = "1"; }
+  const playMuted = () => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); render(); };
+  const playWithSound = () => {
+    v.muted = false;
+    const p = v.play();
+    if (p) p.then(render).catch(playMuted); else render();
+  };
+
+  if (!reduceMotion) playWithSound();   // falls back to muted if the browser says no
+  else { v.removeAttribute("autoplay"); v.pause(); render(); }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (v.muted || v.paused) { userMuted = false; playWithSound(); }
+    else { userMuted = true; v.muted = true; render(); }
   });
-  v.addEventListener("click", () => btn.click());
-}
+  v.addEventListener("click", (e) => { e.stopPropagation(); btn.click(); });
+  ["volumechange", "play", "pause"].forEach((ev) => v.addEventListener(ev, render));
+
+  // first interaction anywhere on the page → sound on
+  const firstGesture = () => {
+    ["click", "touchend", "keydown"].forEach((ev) => document.removeEventListener(ev, firstGesture, true));
+    if (!userMuted && v.muted) playWithSound();
+  };
+  ["click", "touchend", "keydown"].forEach((ev) => document.addEventListener(ev, firstGesture, true));
+
+  // pause while the hero is scrolled out of view (saves battery, stops sound under other content)
+  if ("IntersectionObserver" in window) {
+    let wasPlaying = true;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { wasPlaying = !v.paused; v.pause(); }
+      else if (wasPlaying && !reduceMotion) { const p = v.play(); if (p) p.catch(playMuted); }
+    }, { threshold: 0.2 }).observe(v);
+  }
+})();
 
 // ---------- Rotating phrase in the statement ----------
 (function rotator() {
