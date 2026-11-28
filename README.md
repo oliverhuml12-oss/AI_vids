@@ -5,7 +5,7 @@ Static one-page site (HTML + CSS + JS, no build step). Open `index.html` in a br
 ## Swap in real content
 Everything lives at the top of `script.js`:
 
-- **Hero reel**: `HERO_VIDEOS` in `script.js` (desktop + phone files with audio, a poster and a small blurred backdrop each). `HERO_START_DESKTOP` / `HERO_START_MOBILE` pick which one plays first; the arrows switch. It autoplays muted (browsers block autoplay with sound) and tries with sound first. The bottom-right button toggles sound, and the visitor's first click, tap or key press anywhere turns sound on. The frame is 16:9 on desktop and 3:4 on phones; a video with a different shape is shown whole over its blurred backdrop.
+- **Hero reel**: `HERO_VIDEOS` in `script.js` (desktop + phone files with audio, a poster and a small blurred backdrop each). `HERO_START_DESKTOP` / `HERO_START_MOBILE` pick which one plays first; the arrows switch. It autoplays muted (browsers block autoplay with sound) and tries with sound first. The bottom-right button toggles sound, and the visitor's first click, tap or key press anywhere turns sound on. The frame takes each video's shape (`aspect`) and animates between shapes when switching.
 - `ADS`: the past ads in the two moving strips. Add a `src` such as `assets/videos/candle.mp4` to each one. Use 3:4 portrait MP4s and keep them short and small (under ~3 MB). They play muted on a loop, and only while they're on screen.
 
 Put the video files in `assets/videos/`. The files there now are placeholder loops made from Unsplash photos (credits in `assets/videos/CREDITS.md`). Replace them with real ads (each ad: a desktop file, a smaller `-m` phone file and a `.jpg` poster). For a 16:9 ad, add `wide: true` to its entry in `ADS` and the tile becomes wide.

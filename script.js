@@ -4,12 +4,12 @@
 
 // Hero reel. Add more videos here; the arrows cycle through them.
 //   src / srcMobile – files WITH audio (desktop / phone)
-//   poster          – first frame; backdrop – small blurred image that fills the frame
-//                     when the video's shape differs from it (16:9 frame on desktop, 3:4 on phones)
+//   aspect          – width / height of the video; the frame animates to this shape
+//   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
-  { label: "Pivo Dva – beer",  src: "assets/videos/hero-pivo.mp4",      srcMobile: "assets/videos/hero-pivo-m.mp4",
+  { label: "Pivo Dva – beer",  aspect: 16 / 9, src: "assets/videos/hero-pivo.mp4",      srcMobile: "assets/videos/hero-pivo-m.mp4",
     poster: "assets/videos/hero-pivo.jpg",      backdrop: "assets/videos/hero-pivo-blur.jpg" },
-  { label: "Driving school",   src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
+  { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
@@ -133,6 +133,26 @@ function schedulePaint() {
   let idx = Math.min(phone ? HERO_START_MOBILE : HERO_START_DESKTOP, HERO_VIDEOS.length - 1);
   let userMuted = false, wantSound = false, inView = true;
 
+  const frame = document.getElementById("heroVideo");
+  const heroSec = document.getElementById("top");
+  let aspect = HERO_VIDEOS[idx].aspect || 16 / 9;
+
+  // Size the frame to the video's shape, as big as fits (max 1120px wide, within the first screen).
+  // Width/height are px values so the change animates smoothly in every browser.
+  function fit(animate) {
+    const cs = getComputedStyle(heroSec);
+    const availW = Math.min(1120, heroSec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    const availH = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const w = Math.min(availW, availH * aspect);
+    if (!animate) frame.classList.add("no-anim");
+    frame.style.width = Math.round(w) + "px";
+    frame.style.height = Math.round(w / aspect) + "px";
+    if (!animate) { frame.offsetWidth; frame.classList.remove("no-anim"); }
+  }
+  fit(false);
+  let fitTimer;
+  window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fit(false), 100); });
+
   const render = () => {
     const on = !v.muted && !v.paused;
     btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -149,6 +169,7 @@ function schedulePaint() {
   function load(i, animate) {
     idx = (i + HERO_VIDEOS.length) % HERO_VIDEOS.length;
     const item = HERO_VIDEOS[idx];
+    if (item.aspect && item.aspect !== aspect) { aspect = item.aspect; fit(animate); }
     const swap = () => {
       v.poster = item.poster || "";
       v.src = (phone && item.srcMobile) || item.src;
@@ -159,7 +180,7 @@ function schedulePaint() {
       v.addEventListener("loadeddata", show);
       setTimeout(show, 600); // never stay hidden
     };
-    if (animate) { v.classList.add("is-switching"); setTimeout(swap, 200); } else swap();
+    if (animate) { v.classList.add("is-switching"); setTimeout(swap, 180); } else swap();
   }
 
   if (HERO_VIDEOS.length < 2) { prev.hidden = true; next.hidden = true; }
@@ -176,6 +197,9 @@ function schedulePaint() {
   });
   v.addEventListener("click", (e) => { e.stopPropagation(); btn.click(); });
   ["volumechange", "play", "pause"].forEach((ev) => v.addEventListener(ev, render));
+  v.addEventListener("loadedmetadata", () => {
+    if (!HERO_VIDEOS[idx].aspect && v.videoWidth) { aspect = v.videoWidth / v.videoHeight; fit(true); }
+  });
 
   // first interaction anywhere on the page → sound on
   const firstGesture = () => {
