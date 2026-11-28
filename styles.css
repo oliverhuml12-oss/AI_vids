@@ -166,11 +166,14 @@ main { position: relative; z-index: 3; }
 
 .ad {
   flex: none; position: relative; overflow: hidden; border-radius: 22px;
-  width: clamp(140px, 14vw, 210px); aspect-ratio: 3 / 4;
+  --tile: clamp(140px, 14vw, 210px);
+  width: var(--tile); aspect-ratio: 3 / 4;
   background: #111;
   contain: layout paint;
 }
-.strip-back .ad { width: clamp(100px, 10vw, 150px); border-radius: 16px; }
+.strip-back .ad { --tile: clamp(100px, 10vw, 150px); border-radius: 16px; }
+/* wide (16:9) ads: same height as a 3:4 tile → width = tile × 4/3 × 16/9 */
+.ad.wide { width: calc(var(--tile) * 64 / 27); aspect-ratio: 16 / 9; }
 .ad video, .ad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Info blockouts ---------- */

@@ -12,14 +12,15 @@ const HERO_POSTER_MOBILE = "assets/videos/presenter-mobile.jpg";
 //   src       – desktop file (480×640)
 //   srcMobile – smaller file for phones (360×480); falls back to src
 //   poster    – still frame shown until the video starts
+//   wide      – true for 16:9 ads: tile keeps the same height, gets wider
 // Current files are PLACEHOLDER loops made from Unsplash photos (see assets/videos/CREDITS.md).
 const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/videos/ad-${n}-m.mp4`, poster: `assets/videos/ad-${n}.jpg` });
 const real = (name) => ({ src: `assets/videos/${name}.mp4`, srcMobile: `assets/videos/${name}-m.mp4`, poster: `assets/videos/${name}.jpg` });
 const ADS = [
   { label: "Candle – Wood Cabin", ...real("candle-1") },  // real ad
-  { label: "Café",           ...clip("01") },
+  { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
-  { label: "Berries",        ...clip("04") },
+  { label: "Pivo Dva – beer", ...real("pivo"), wide: true }, // real ad, 16:9 → wide tile
   { label: "Restaurant",     ...clip("05") },
   { label: "Cozy morning",   ...clip("06") },
   { label: "Candle – scents",    ...real("candle-2") },  // real ad
@@ -187,7 +188,7 @@ const work = document.getElementById("work");
 
 function makeTile(ad, { video, mobile }) {
   const el = document.createElement("div");
-  el.className = "ad";
+  el.className = ad.wide ? "ad wide" : "ad";
   if (video && ad.src) {
     const vid = document.createElement("video");
     // iOS needs these as attributes, set before src, for silent inline playback

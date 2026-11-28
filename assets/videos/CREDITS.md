@@ -4,9 +4,7 @@ The placeholder ad loops (`ad-*`) and hero loop are slow camera moves over photo
 
 | picsum id | Photographer | Source |
 |---|---|---|
-| 431 | Carli Jean | https://unsplash.com/photos/UWRqlJcDCXA |
 | 1060 | Karl Fredrickson | https://unsplash.com/photos/TYIzeCiZ_60 |
-| 429 | Glen Carrie | https://unsplash.com/photos/FjjUVn_KHLU |
 | 292 | Webvilla | https://unsplash.com/photos/hv1MrBzGGNY |
 | 691 | David Mao | https://unsplash.com/photos/m0l5J8Lqnzo |
 | 237 | André Spieker | https://unsplash.com/photos/8wTPqxlnKM4 |
@@ -16,4 +14,4 @@ The placeholder ad loops (`ad-*`) and hero loop are slow camera moves over photo
 | 21 | Alejandro Escamilla | https://unsplash.com/photos/jVb0mSn0LbE |
 | 1059 | Clark Street Mercantile | https://unsplash.com/photos/vC-GqGbakJo |
 
-`candle-1` and `candle-2` are real client ads (Wood Cabin candles), not placeholders.
+`candle-1`, `candle-2` (Wood Cabin candles), `autoskola` (driving school) and `pivo` (Pivo Dva beer) are real ads, not placeholders.
