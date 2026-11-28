@@ -7,8 +7,8 @@
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
-  { label: "Pivo Dva – beer",  aspect: 16 / 9, src: "assets/videos/hero-pivo.mp4",      srcMobile: "assets/videos/hero-pivo-m.mp4",
-    poster: "assets/videos/hero-pivo.jpg",      backdrop: "assets/videos/hero-pivo-blur.jpg" },
+  { label: "Pivo Dva – beer",  aspect: 16 / 9, src: "assets/videos/hero-pivo.mp4?v=3",      srcMobile: "assets/videos/hero-pivo-m.mp4?v=3",
+    poster: "assets/videos/hero-pivo.jpg?v=3",      backdrop: "assets/videos/hero-pivo-blur.jpg?v=3" },
   { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
 ];
@@ -23,12 +23,13 @@ const HERO_START_MOBILE = 1;  // driving school
 //   wide      – true for 16:9 ads: tile keeps the same height, gets wider
 // Current files are PLACEHOLDER loops made from Unsplash photos (see assets/videos/CREDITS.md).
 const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/videos/ad-${n}-m.mp4`, poster: `assets/videos/ad-${n}.jpg` });
-const real = (name) => ({ src: `assets/videos/${name}.mp4`, srcMobile: `assets/videos/${name}-m.mp4`, poster: `assets/videos/${name}.jpg` });
+// v = version tag; bump it when you replace a file with the same name (busts browser caches)
+const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
   { label: "Candle – Wood Cabin", ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
-  { label: "Pivo Dva – beer", ...real("pivo"), wide: true }, // real ad, 16:9 → wide tile
+  { label: "Pivo Dva – beer", ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
   { label: "Restaurant",     ...clip("05") },
   { label: "Cozy morning",   ...clip("06") },
   { label: "Candle – scents",    ...real("candle-2") },  // real ad
