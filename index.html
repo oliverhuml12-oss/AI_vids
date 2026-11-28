@@ -35,12 +35,16 @@
     <main>
       <!-- HERO: AI presenter video -->
       <section id="top" class="hero">
-        <div class="hero-video keep-wide" id="heroVideo">
-          <!-- Hero video: autoplays muted (browsers block autoplay with sound); script.js tries sound first. -->
-          <video id="heroPlayer" autoplay muted loop playsinline preload="auto" poster="assets/videos/hero-pivo.jpg" aria-label="Pivo Dva beer ad">
-            <source src="assets/videos/hero-pivo.mp4" type="video/mp4" media="(min-width: 821px)">
-            <source src="assets/videos/hero-pivo-m.mp4" type="video/mp4">
-          </video>
+        <div class="hero-video" id="heroVideo">
+          <!-- Hero reel: videos are listed in HERO_VIDEOS in script.js -->
+          <img class="hero-backdrop" id="heroBackdrop" src="" alt="" aria-hidden="true">
+          <video id="heroPlayer" muted loop playsinline preload="auto" aria-label="Featured ad"></video>
+          <button class="hero-nav prev glass" id="heroPrev" type="button" aria-label="Previous video">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="hero-nav next glass" id="heroNext" type="button" aria-label="Next video">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
           <button class="sound glass" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
             <svg class="ico-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
             <svg class="ico-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>

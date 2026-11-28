@@ -2,8 +2,19 @@
    CONFIG — swap in real files when they're ready
    ========================================================= */
 
-// Hero video: set in index.html (#heroPlayer). Desktop file + smaller phone file, both with audio.
-// Remove the "keep-wide" class on #heroVideo if you add a 9:16 phone version.
+// Hero reel. Add more videos here; the arrows cycle through them.
+//   src / srcMobile – files WITH audio (desktop / phone)
+//   poster          – first frame; backdrop – small blurred image that fills the frame
+//                     when the video's shape differs from it (16:9 frame on desktop, 3:4 on phones)
+const HERO_VIDEOS = [
+  { label: "Pivo Dva – beer",  src: "assets/videos/hero-pivo.mp4",      srcMobile: "assets/videos/hero-pivo-m.mp4",
+    poster: "assets/videos/hero-pivo.jpg",      backdrop: "assets/videos/hero-pivo-blur.jpg" },
+  { label: "Driving school",   src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
+    poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
+];
+// Which one plays first (index in HERO_VIDEOS)
+const HERO_START_DESKTOP = 0; // beer
+const HERO_START_MOBILE = 1;  // driving school
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -106,35 +117,62 @@ function schedulePaint() {
   }, 150);
 }
 
-// ---------- Hero video ----------
+// ---------- Hero video reel ----------
 // Autoplays on load. We try WITH sound first; browsers usually block that until the
 // visitor interacts, so it falls back to muted. The bottom-right button toggles sound,
 // and the visitor's first click/tap/key anywhere turns sound on (unless they muted it).
+// Arrows switch videos; the sound setting carries over.
 (function hero() {
   const v = document.getElementById("heroPlayer");
   const btn = document.getElementById("soundBtn");
-  if (!v || !btn) return;
-  let userMuted = false;
+  const backdrop = document.getElementById("heroBackdrop");
+  const prev = document.getElementById("heroPrev");
+  const next = document.getElementById("heroNext");
+  if (!v || !btn || !HERO_VIDEOS.length) return;
+  const phone = window.matchMedia("(max-width: 820px)").matches;
+  let idx = Math.min(phone ? HERO_START_MOBILE : HERO_START_DESKTOP, HERO_VIDEOS.length - 1);
+  let userMuted = false, wantSound = false, inView = true;
 
   const render = () => {
     const on = !v.muted && !v.paused;
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.setAttribute("aria-label", on ? "Mute" : "Turn sound on");
   };
-  const playMuted = () => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); render(); };
+  const playMuted = () => { v.muted = true; wantSound = false; const p = v.play(); if (p) p.catch(() => {}); render(); };
   const playWithSound = () => {
-    v.muted = false;
+    v.muted = false; wantSound = true;
     const p = v.play();
     if (p) p.then(render).catch(playMuted); else render();
   };
+  const start = () => (wantSound ? playWithSound() : playMuted());
 
-  if (!reduceMotion) playWithSound();   // falls back to muted if the browser says no
-  else { v.removeAttribute("autoplay"); v.pause(); render(); }
+  function load(i, animate) {
+    idx = (i + HERO_VIDEOS.length) % HERO_VIDEOS.length;
+    const item = HERO_VIDEOS[idx];
+    const swap = () => {
+      v.poster = item.poster || "";
+      v.src = (phone && item.srcMobile) || item.src;
+      backdrop.src = item.backdrop || item.poster || "";
+      v.setAttribute("aria-label", item.label || "Featured ad");
+      if (inView && !reduceMotion) start();
+      const show = () => { v.classList.remove("is-switching"); v.removeEventListener("loadeddata", show); };
+      v.addEventListener("loadeddata", show);
+      setTimeout(show, 600); // never stay hidden
+    };
+    if (animate) { v.classList.add("is-switching"); setTimeout(swap, 200); } else swap();
+  }
+
+  if (HERO_VIDEOS.length < 2) { prev.hidden = true; next.hidden = true; }
+  prev.addEventListener("click", (e) => { e.stopPropagation(); load(idx - 1, true); });
+  next.addEventListener("click", (e) => { e.stopPropagation(); load(idx + 1, true); });
+
+  wantSound = true;              // first attempt: with sound (falls back to muted)
+  load(idx, false);
 
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (v.muted || v.paused) { userMuted = false; playWithSound(); }
-    else { userMuted = true; v.muted = true; render(); }
+    else { userMuted = true; wantSound = false; v.muted = true; render(); }
   });
   v.addEventListener("click", (e) => { e.stopPropagation(); btn.click(); });
   ["volumechange", "play", "pause"].forEach((ev) => v.addEventListener(ev, render));
@@ -146,11 +184,12 @@ function schedulePaint() {
   };
   ["click", "touchend", "keydown"].forEach((ev) => document.addEventListener(ev, firstGesture, true));
 
-  // pause while the hero is scrolled out of view (saves battery, stops sound under other content)
+  // pause while the hero is scrolled out of view
   if ("IntersectionObserver" in window) {
     let wasPlaying = true;
     new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) { wasPlaying = !v.paused; v.pause(); }
+      inView = e.isIntersecting;
+      if (!inView) { wasPlaying = !v.paused; v.pause(); }
       else if (wasPlaying && !reduceMotion) { const p = v.play(); if (p) p.catch(playMuted); }
     }, { threshold: 0.2 }).observe(v);
   }
