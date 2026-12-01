@@ -5,7 +5,6 @@ The placeholder ad loops (`ad-*`) are slow camera moves over photos from Unsplas
 | picsum id | Photographer | Source |
 |---|---|---|
 | 1060 | Karl Fredrickson | https://unsplash.com/photos/TYIzeCiZ_60 |
-| 292 | Webvilla | https://unsplash.com/photos/hv1MrBzGGNY |
 | 691 | David Mao | https://unsplash.com/photos/m0l5J8Lqnzo |
 | 237 | André Spieker | https://unsplash.com/photos/8wTPqxlnKM4 |
 | 1062 | Matthew Wiebe | https://unsplash.com/photos/2Ts5HnA67k8 |
@@ -13,4 +12,4 @@ The placeholder ad loops (`ad-*`) are slow camera moves over photos from Unsplas
 | 452 | Desi Mendoza | https://unsplash.com/photos/CuSHBGBdXc0 |
 | 21 | Alejandro Escamilla | https://unsplash.com/photos/jVb0mSn0LbE |
 
-`candle-1`, `candle-2` (Wood Cabin candles), `autoskola` (driving school) and `pivo` (Pivo Dva beer) are real ads, not placeholders.
+`candle-1`, `candle-2` (Wood Cabin candles), `autoskola` (driving school), `pivo` (Pivo Dva beer) and `pedl` (Pedl courier app) are real ads, not placeholders.

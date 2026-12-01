@@ -11,6 +11,8 @@ const HERO_VIDEOS = [
     poster: "assets/videos/hero-pivo.jpg?v=3",      backdrop: "assets/videos/hero-pivo-blur.jpg?v=3" },
   { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
+  { label: "Pedl – courier app", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
+    poster: "assets/videos/hero-pedl.jpg",      backdrop: "assets/videos/hero-pedl-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
 const HERO_START_DESKTOP = 0; // beer
@@ -30,7 +32,7 @@ const ADS = [
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
   { label: "Pivo Dva – beer", ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
-  { label: "Restaurant",     ...clip("05") },
+  { label: "Pedl – courier app", ...real("pedl") },       // real ad
   { label: "Cozy morning",   ...clip("06") },
   { label: "Candle – scents",    ...real("candle-2") },  // real ad
   { label: "Pet shop",       ...clip("07") },
