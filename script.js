@@ -2,21 +2,19 @@
    CONFIG — swap in real files when they're ready
    ========================================================= */
 
-// Hero reel. Add more videos here; the arrows cycle through them.
+// Hero reel (vertical videos only). Add more here; the arrows cycle through them.
 //   src / srcMobile – files WITH audio (desktop / phone)
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
-  { label: "Pivo Dva – beer",  aspect: 16 / 9, src: "assets/videos/hero-pivo.mp4?v=3",      srcMobile: "assets/videos/hero-pivo-m.mp4?v=3",
-    poster: "assets/videos/hero-pivo.jpg?v=3",      backdrop: "assets/videos/hero-pivo-blur.jpg?v=3" },
   { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
   { label: "Pedl – courier app", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
     poster: "assets/videos/hero-pedl.jpg",      backdrop: "assets/videos/hero-pedl-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
-const HERO_START_DESKTOP = 0; // beer
-const HERO_START_MOBILE = 1;  // driving school
+const HERO_START_DESKTOP = 0; // driving school
+const HERO_START_MOBILE = 0;  // driving school
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -138,18 +136,31 @@ function schedulePaint() {
 
   const frame = document.getElementById("heroVideo");
   const heroSec = document.getElementById("top");
-  let aspect = HERO_VIDEOS[idx].aspect || 16 / 9;
+  let aspect = HERO_VIDEOS[idx].aspect || 3 / 4;
 
   // Size the frame to the video's shape, as big as fits (max 1120px wide, within the first screen).
   // Width/height are px values so the change animates smoothly in every browser.
   function fit(animate) {
-    const cs = getComputedStyle(heroSec);
-    const availW = Math.min(1120, heroSec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
-    const availH = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const w = Math.min(availW, availH * aspect);
+    const vh = window.innerHeight;
+    let h;
+    if (phone) {
+      // fill what's left of the first screen under the headline/CTA (but never tiny)
+      const top = frame.getBoundingClientRect().top + window.scrollY;
+      const maxW = frame.parentElement.clientWidth;
+      h = Math.max(240, vh - top - 24);
+      h = Math.min(h, maxW / aspect, 520);
+    } else {
+      const cs = getComputedStyle(heroSec);
+      const pad = parseFloat(cs.paddingTop);
+      h = Math.min(720, vh - pad - 64);
+      // leave the text column at least ~45% of the row
+      const maxW = heroSec.clientWidth * 0.5;
+      h = Math.min(h, maxW / aspect);
+    }
+    const w = h * aspect;
     if (!animate) frame.classList.add("no-anim");
     frame.style.width = Math.round(w) + "px";
-    frame.style.height = Math.round(w / aspect) + "px";
+    frame.style.height = Math.round(h) + "px";
     if (!animate) { frame.offsetWidth; frame.classList.remove("no-anim"); }
   }
   fit(false);
