@@ -338,7 +338,7 @@ main { position: relative; z-index: 3; }
    card shrinks and darkens (script.js). Tap → the card grows into a full-screen case. */
 .cases { margin-top: 96px; }
 .cases-head { padding-bottom: 28px; }
-.cases-head h2 { margin: 10px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(40px, 11vw, 72px); letter-spacing: -.035em; line-height: 1; }
+.cases-head h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(44px, 12vw, 112px); letter-spacing: -.045em; line-height: .95; }
 .cases-stack { width: min(100%, 560px); margin: 0 auto; }
 .cf-card {
   position: sticky; display: block; width: 100%; height: min(74svh, 760px); margin: 0 0 7svh;
@@ -398,9 +398,37 @@ main { position: relative; z-index: 3; }
 .cf-credits { margin: 8svh 0 0; padding: 0 6vw; }
 .cf-credits div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
 .cf-credits dt { color: var(--muted); } .cf-credits dd { margin: 0; text-align: right; }
-.cf-ctawrap { padding: 7svh 6vw 0; }
+.cf-ctawrap { padding: 9svh 6vw 0; display: flex; justify-content: center; }
+.cf-ctawrap .cf-cta { min-height: 60px; padding: 0 44px; font-size: 18px; }
 .cf-next { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8svh; padding: 7svh 6vw 10svh; border-top: 1px solid rgba(255,255,255,.08); color: var(--text); }
 .cf-next b { font-family: var(--display); font-weight: 500; font-size: 40px; letter-spacing: -.04em; line-height: 1; }
+/* ---------- Case files on desktop ----------
+   Closed: three tall posters side by side, staggered. Open: split screen, the film
+   fixed on the left, the story and stills scrolling on the right. */
+@media (min-width: 821px) {
+  .cases { margin-top: 140px; }
+  .cases-head { padding-bottom: 48px; }
+  .cases-stack { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; }
+  .cf-card { position: relative; top: auto !important; height: auto; aspect-ratio: 3 / 4.3; margin: 0; }
+  .cf-card:nth-child(3n + 2) { margin-top: 80px; }
+  .cf-card:nth-child(3n + 3) { margin-top: 28px; }
+  .cf-in { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .cf-card:hover .cf-in { transform: scale(1.025); }
+  .cf-open { transition: background .2s, transform .3s; }
+  .cf-card:hover .cf-open { background: var(--text); color: #06110a; transform: rotate(45deg); }
+
+  .cf-body { width: 100%; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: start; padding-bottom: 0; }
+  .cf-film { position: sticky; top: 0; height: 100vh; }
+  .cf-film::after { inset: 0 0 0 auto; width: 30%; height: auto; background: linear-gradient(90deg, transparent, var(--bg)); }
+  .cf-content { padding: 14vh 0 0; min-width: 0; }
+  .cf-head { padding: 0 6vw 0 4vw; max-width: 760px; }
+  .cf-head h3 { font-size: clamp(56px, 6vw, 96px); }
+  .cf-brief { max-width: 46ch; font-size: 18px; }
+  .cf-grid { padding: 10vh 6vw 0 4vw; max-width: 820px; }
+  .cf-g3 { margin-top: 120px; } .cf-g5 { margin-top: -80px; }
+  .cf-snd { left: 18px; } .cf-x { right: 18px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cf-case { transition: none; }
   .cf-rise { transition: none; opacity: 1; transform: none; }

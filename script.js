@@ -49,8 +49,16 @@ const ADS = [
 // ---------- Case files (lower part of the page) ----------
 // One entry per campaign. Cards show `loop` (muted); the opened case plays `film` (with sound
 // on request) and shows up to 5 `stills` in a staggered collage.
-// PLACEHOLDER COPY: tagline, brief and credits below are drafts — replace with the real story.
+// PLACEHOLDER COPY: tagline and brief below are drafts — replace with the real story.
+// (credits are kept in the data but not shown at the moment)
 const CASE_STUDIES = [
+  { name: "Vacier", cat: "Jewellery", kind: "Sale campaign", year: "2026",
+    loop: "assets/videos/vacier.mp4", loopMobile: "assets/videos/vacier-m.mp4",
+    film: "assets/videos/hero-vacier.mp4", filmMobile: "assets/videos/hero-vacier-m.mp4", poster: "assets/videos/hero-vacier.jpg",
+    tag: "Silver, sea and silence.",
+    brief: "<b>The brief:</b> announce the New Year's sale without shouting, so the jewellery still feels premium. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg`),
+    credits: [["Client", "Vacier"], ["Format", "9:16 · 0:16"], ["Direction", "thinkerlab"], ["Delivered", "[film, stills]"]] },
   { name: "Cascalia", cat: "Watches", kind: "Brand film", year: "2026",
     loop: "assets/videos/cascalia.mp4", loopMobile: "assets/videos/cascalia-m.mp4",
     film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
@@ -65,13 +73,6 @@ const CASE_STUDIES = [
     brief: "<b>The brief:</b> recruit couriers by showing the life, not the job. <b>What we made:</b> an 18-second recruitment ad with the app screens built into the story.",
     stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/pedl-${i}.jpg`),
     credits: [["Client", "Pedl"], ["Format", "3:4 · 0:18"], ["Direction", "thinkerlab"], ["Delivered", "[ad, app scenes, stills]"]] },
-  { name: "Autoškola", cat: "Driving school", kind: "Seasonal promo", year: "2026",
-    loop: "assets/videos/autoskola.mp4", loopMobile: "assets/videos/autoskola-m.mp4",
-    film: "assets/videos/hero-autoskola.mp4", filmMobile: "assets/videos/hero-autoskola-m.mp4", poster: "assets/videos/hero-autoskola.jpg",
-    tag: "From lesson one to licence.",
-    brief: "<b>The brief:</b> sell driving courses as the start of freedom, not a chore. <b>What we made:</b> a 17-second spot following one student from nerves to a smile.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/autoskola-${i}.jpg`),
-    credits: [["Client", "[Driving school]"], ["Format", "3:4 · 0:17"], ["Direction", "thinkerlab"], ["Delivered", "[ad, cut-downs]"]] },
 ];
 
 /* ========================================================= */
@@ -473,7 +474,6 @@ schedulePaint();
       <span class="cf-in">
         <video muted loop playsinline preload="none" poster="${c.poster}" data-src="${(small && c.loopMobile) || c.loop}" aria-hidden="true"></video>
         <span class="cf-shade"></span>
-        <span class="cf-top"><span class="cf-mono">${num(i)} / ${c.cat}</span><span class="cf-mono">${c.year}</span></span>
         <span class="cf-bottom"><span class="cf-name">${c.name}</span><span class="cf-tag" style="display:block">${c.tag}</span></span>
         <span class="cf-open">${ARROW}</span>
       </span>
@@ -503,7 +503,7 @@ schedulePaint();
       inner.style.filter = p > 0.01 ? `brightness(${(1 - 0.55 * p).toFixed(3)})` : "";
     });
   }
-  if (!reduceMotion) {
+  if (!reduceMotion && small) {
     if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { near = e.isIntersecting; }, { rootMargin: "200px 0px" }).observe(stack);
     else near = true;
     window.addEventListener("scroll", () => { if (near && !tick) { tick = true; requestAnimationFrame(stackFx); } }, { passive: true });
@@ -522,15 +522,16 @@ schedulePaint();
       <button class="cf-x" type="button" aria-label="Close case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="cf-body">
         <figure class="cf-film" style="margin:0"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} film"></video></figure>
+        <div class="cf-content">
         <div class="cf-head cf-rise cf-d1">
           <p class="cf-mono" style="margin:0">${num(i)} / ${c.cat} — ${c.kind} — ${c.year}</p>
           <h3>${c.name}</h3>
           <p class="cf-brief">${c.brief}</p>
         </div>
         <div class="cf-grid cf-rise cf-d2">${c.stills.slice(0, 5).map((s, k) => `<figure class="cf-g${k + 1}"><img src="${s}" alt="${c.name}, still ${k + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>
-        <dl class="cf-credits">${c.credits.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-        <div class="cf-ctawrap"><a class="btn-primary cf-cta" href="#contact"><span>Get a free concept</span></a></div>
+        <div class="cf-ctawrap"><a class="btn-primary cf-cta" href="#contact"><span>Get in touch</span></a></div>
         <a class="cf-next" href="#cases" data-next="${(i + 1) % CASE_STUDIES.length}"><span class="cf-mono" style="color:var(--muted)">Next case</span><b>${nx.name} →</b></a>
+        </div>
       </div>`;
   }
   function setRect(el, r, rad) {
