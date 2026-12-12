@@ -46,6 +46,15 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const isSmall = window.matchMedia("(max-width: 820px)").matches;
 // "lite" = phones/tablets: set by the inline script in <head>
 const isLite = document.documentElement.classList.contains("lite");
+// phone layout (D): big headline + one strip in the first screen, video player after the info boxes
+const phoneLayout = window.matchMedia("(max-width: 820px)").matches;
+if (phoneLayout) {
+  const slot = document.getElementById("reel");
+  const frameEl = document.getElementById("heroVideo");
+  if (slot && frameEl) slot.appendChild(frameEl);
+  const work = document.querySelector('.hero-cta a[href="#work"]');
+  if (work) work.setAttribute("href", "#reel");
+}
 
 // Older Safari (< 14) only has addListener on media queries
 const onMedia = (mq, fn) => (mq.addEventListener ? mq.addEventListener("change", fn) : mq.addListener(fn));
@@ -78,8 +87,8 @@ function paintLights() {
     // [x, y, radius, rgb, strength]
     [W * 0.06, top("top") + 40,                        R * 1.05, [31, 224, 122], 0.42],
     [W * 0.98, top("top") + height("top") * 0.62,      R,        [168, 255, 62], 0.2],
-    [W * 0.86, top("work") + height("work") * 0.35,    R * 0.9,  [31, 224, 122], 0.32],
-    [W * 0.14, top("work") + height("work") * 0.95,    R * 0.85, [11, 143, 85],  0.5],
+    [W * 0.86, top(phoneLayout ? "reel" : "work") + height(phoneLayout ? "reel" : "work") * 0.35, R * 0.9,  [31, 224, 122], 0.32],
+    [W * 0.14, top(phoneLayout ? "reel" : "work") + height(phoneLayout ? "reel" : "work") * 0.95, R * 0.85, [11, 143, 85],  0.5],
     [W * 0.5,  top("contact") - 180,                   R * 0.8,  [31, 224, 122], 0.18],
     [W * 0.55, top("contact") + height("contact") * 0.4, R * 1.1, [31, 224, 122], 0.2],
   ];
@@ -144,11 +153,9 @@ function schedulePaint() {
     const vh = window.innerHeight;
     let h;
     if (phone) {
-      // fill what's left of the first screen under the headline/CTA (but never tiny)
-      const top = frame.getBoundingClientRect().top + window.scrollY;
+      // its own section: full column width, but never taller than ~85% of the screen
       const maxW = frame.parentElement.clientWidth;
-      h = Math.max(240, vh - top - 24);
-      h = Math.min(h, maxW / aspect, 520);
+      h = Math.min(maxW / aspect, vh * 0.85, 700);
     } else {
       const cs = getComputedStyle(heroSec);
       const pad = parseFloat(cs.paddingTop);
@@ -278,7 +285,8 @@ function schedulePaint() {
 })();
 
 // ---------- Build strips ----------
-const tracks = [...document.querySelectorAll(".track")];
+// phones: only the hero strip; desktop/tablet: the two crossing strips
+const tracks = [...document.querySelectorAll(phoneLayout ? ".hero-strip .track" : ".work .track")];
 const work = document.getElementById("work");
 
 function makeTile(ad, { video, mobile }) {
@@ -308,8 +316,18 @@ function makeTile(ad, { video, mobile }) {
   return el;
 }
 
-if (isLite) {
-  /* PHONES: compromise for smoothness
+if (phoneLayout) {
+  /* PHONE HERO STRIP: one row, self-running CSS loop, every ad once (duplicated for a seamless loop) */
+  tracks.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    [0, 1].forEach(() => ADS.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
+    t.appendChild(frag);
+  });
+  const hs = document.querySelector(".hero-strip");
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => hs.classList.toggle("in-view", e.isIntersecting)).observe(hs);
+  else hs.classList.add("in-view");
+} else if (isLite) {
+  /* TOUCH TABLETS: compromise for smoothness
      - strips loop on their own with a CSS animation (runs on the GPU compositor,
        no JavaScript per frame, no scroll handler at all)
      - 6 tiles per strip (different ads on each), duplicated once for a seamless loop
@@ -354,7 +372,7 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([e]) => {
     workVisible = e.isIntersecting;
     work.classList.toggle("in-view", workVisible);
-    if (workVisible && !isLite) onScroll();
+    if (workVisible && !isLite && !phoneLayout) onScroll();
   }, { rootMargin: "100px 0px" }).observe(work);
 } else work.classList.add("in-view");
 
@@ -387,9 +405,9 @@ function onScroll() {
   if (workVisible && !ticking) { ticking = true; requestAnimationFrame(update); }
 }
 
-function onResize() { if (!isLite) { measure(); update(); } schedulePaint(); }
+function onResize() { if (!isLite && !phoneLayout) { measure(); update(); } schedulePaint(); }
 
-if (!isLite) {
+if (!isLite && !phoneLayout) {
   measure();
   update();
   if (!reduceMotion) window.addEventListener("scroll", onScroll, { passive: true });
@@ -397,7 +415,7 @@ if (!isLite) {
 window.addEventListener("resize", onResize);
 window.addEventListener("orientationchange", onResize);
 // paint lights after fonts/layout settle so section positions are right
-const settle = () => { if (!isLite) { measure(); update(); } schedulePaint(); };
+const settle = () => { if (!isLite && !phoneLayout) { measure(); update(); } schedulePaint(); };
 if (document.readyState === "complete") schedulePaint();
 else window.addEventListener("load", settle);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
