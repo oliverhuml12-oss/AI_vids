@@ -43,6 +43,35 @@ const ADS = [
   { label: "Concert",        ...clip("10") },
 ];
 
+
+// ---------- Case files (lower part of the page) ----------
+// One entry per campaign. Cards show `loop` (muted); the opened case plays `film` (with sound
+// on request) and shows up to 5 `stills` in a staggered collage.
+// PLACEHOLDER COPY: tagline, brief and credits below are drafts — replace with the real story.
+const CASE_STUDIES = [
+  { name: "Cascalia", cat: "Watches", kind: "Brand film", year: "2026",
+    loop: "assets/videos/cascalia.mp4", loopMobile: "assets/videos/cascalia-m.mp4",
+    film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
+    tag: "Quiet luxury, in eleven seconds.",
+    brief: "<b>The brief:</b> make a young watch brand feel heritage-old without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the launch.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg`),
+    credits: [["Client", "Cascalia"], ["Format", "9:16 · 0:11"], ["Direction", "thinkerlab"], ["Delivered", "[film, cut-downs, stills]"]] },
+  { name: "Pedl", cat: "Courier app", kind: "Launch ad", year: "2026",
+    loop: "assets/videos/pedl.mp4", loopMobile: "assets/videos/pedl-m.mp4",
+    film: "assets/videos/hero-pedl.mp4", filmMobile: "assets/videos/hero-pedl-m.mp4", poster: "assets/videos/hero-pedl.jpg",
+    tag: "Ride and earn for what you love.",
+    brief: "<b>The brief:</b> recruit couriers by showing the life, not the job. <b>What we made:</b> an 18-second recruitment ad with the app screens built into the story.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/pedl-${i}.jpg`),
+    credits: [["Client", "Pedl"], ["Format", "3:4 · 0:18"], ["Direction", "thinkerlab"], ["Delivered", "[ad, app scenes, stills]"]] },
+  { name: "Autoškola", cat: "Driving school", kind: "Seasonal promo", year: "2026",
+    loop: "assets/videos/autoskola.mp4", loopMobile: "assets/videos/autoskola-m.mp4",
+    film: "assets/videos/hero-autoskola.mp4", filmMobile: "assets/videos/hero-autoskola-m.mp4", poster: "assets/videos/hero-autoskola.jpg",
+    tag: "From lesson one to licence.",
+    brief: "<b>The brief:</b> sell driving courses as the start of freedom, not a chore. <b>What we made:</b> a 17-second spot following one student from nerves to a smile.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/autoskola-${i}.jpg`),
+    credits: [["Client", "[Driving school]"], ["Format", "3:4 · 0:17"], ["Direction", "thinkerlab"], ["Delivered", "[ad, cut-downs]"]] },
+];
+
 /* ========================================================= */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -428,3 +457,120 @@ if (document.readyState === "complete") schedulePaint();
 else window.addEventListener("load", settle);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
 schedulePaint();
+
+// ---------- Case files: stacking cards + full-screen case ----------
+(function caseFiles() {
+  const stack = document.getElementById("casesStack");
+  if (!stack || !CASE_STUDIES.length) return;
+  const small = window.matchMedia("(max-width: 820px)").matches;
+  const num = (i) => String(i + 1).padStart(2, "0");
+  const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+  stack.innerHTML = CASE_STUDIES.map((c, i) => `
+    <button class="cf-card" data-i="${i}" style="top:calc(9svh + ${i * 14}px)" aria-label="Open case: ${c.name}">
+      <span class="cf-in">
+        <video muted loop playsinline preload="none" poster="${c.poster}" data-src="${(small && c.loopMobile) || c.loop}" aria-hidden="true"></video>
+        <span class="cf-shade"></span>
+        <span class="cf-top"><span class="cf-mono">${num(i)} / ${c.cat}</span><span class="cf-mono">${c.year}</span></span>
+        <span class="cf-bottom"><span class="cf-name">${c.name}</span><span class="cf-tag" style="display:block">${c.tag}</span></span>
+        <span class="cf-open">${ARROW}</span>
+      </span>
+    </button>`).join("");
+  const cards = [...stack.querySelectorAll(".cf-card")];
+
+  // card videos: load + play only while visible
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); }
+      else if (!v.paused) v.pause();
+    }), { threshold: 0.05 });
+    cards.forEach((c) => io.observe(c.querySelector("video")));
+  }
+
+  // stacking: the covered card shrinks and darkens as the next one slides over it
+  let near = false, tick = false;
+  function stackFx() {
+    tick = false;
+    const vh = window.innerHeight;
+    cards.forEach((c, i) => {
+      const inner = c.firstElementChild, next = cards[i + 1];
+      if (!next) return;
+      const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      const p = Math.min(Math.max(1 - (b.top - a.top) / (a.height + vh * 0.07), 0), 1);
+      inner.style.transform = p > 0.001 ? `scale(${(1 - 0.08 * p).toFixed(4)})` : "";
+      inner.style.filter = p > 0.01 ? `brightness(${(1 - 0.55 * p).toFixed(3)})` : "";
+    });
+  }
+  if (!reduceMotion) {
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { near = e.isIntersecting; }, { rootMargin: "200px 0px" }).observe(stack);
+    else near = true;
+    window.addEventListener("scroll", () => { if (near && !tick) { tick = true; requestAnimationFrame(stackFx); } }, { passive: true });
+  }
+
+  // ---- open case: the card grows into a full-screen page ----
+  let open = null;
+  const heroPlayer = document.getElementById("heroPlayer");
+  function caseHTML(c, i) {
+    const nx = CASE_STUDIES[(i + 1) % CASE_STUDIES.length];
+    return `
+      <button class="cf-snd" type="button" aria-pressed="false" aria-label="Turn sound on">
+        <svg class="off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+      <button class="cf-x" type="button" aria-label="Close case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="cf-body">
+        <figure class="cf-film" style="margin:0"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} film"></video></figure>
+        <div class="cf-head cf-rise cf-d1">
+          <p class="cf-mono" style="margin:0">${num(i)} / ${c.cat} — ${c.kind} — ${c.year}</p>
+          <h3>${c.name}</h3>
+          <p class="cf-brief">${c.brief}</p>
+        </div>
+        <div class="cf-grid cf-rise cf-d2">${c.stills.slice(0, 5).map((s, k) => `<figure class="cf-g${k + 1}"><img src="${s}" alt="${c.name}, still ${k + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+        <dl class="cf-credits">${c.credits.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        <div class="cf-ctawrap"><a class="btn-primary cf-cta" href="#contact"><span>Get a free concept</span></a></div>
+        <a class="cf-next" href="#cases" data-next="${(i + 1) % CASE_STUDIES.length}"><span class="cf-mono" style="color:var(--muted)">Next case</span><b>${nx.name} →</b></a>
+      </div>`;
+  }
+  function setRect(el, r, rad) {
+    el.style.setProperty("--t", r.top + "px"); el.style.setProperty("--r", (innerWidth - r.right) + "px");
+    el.style.setProperty("--b", (innerHeight - r.bottom) + "px"); el.style.setProperty("--l", r.left + "px");
+    el.style.setProperty("--rad", rad);
+  }
+  function openCase(i, instant) {
+    const c = CASE_STUDIES[i], card = cards[i];
+    if (heroPlayer && !heroPlayer.paused) heroPlayer.pause();
+    const el = document.createElement("div");
+    el.className = "cf-case"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", c.name + " case");
+    el.innerHTML = caseHTML(c, i);
+    const from = card.firstElementChild.getBoundingClientRect();
+    if (!instant && !reduceMotion) setRect(el, from, "22px");
+    document.body.appendChild(el);
+    document.documentElement.style.overflow = "hidden";
+    el.getBoundingClientRect();
+    requestAnimationFrame(() => { setRect(el, { top: 0, right: innerWidth, bottom: innerHeight, left: 0 }, "0px"); el.classList.add("full"); });
+    const film = el.querySelector(".cf-film video"), snd = el.querySelector(".cf-snd");
+    const p = film.play(); if (p) p.catch(() => {});
+    snd.addEventListener("click", () => {
+      film.muted = !film.muted; if (!film.muted) { const q = film.play(); if (q) q.catch(() => {}); }
+      snd.setAttribute("aria-pressed", String(!film.muted)); snd.setAttribute("aria-label", film.muted ? "Turn sound on" : "Mute");
+    });
+    el.querySelector(".cf-x").addEventListener("click", () => closeCase());
+    el.querySelector(".cf-cta").addEventListener("click", (e) => { e.preventDefault(); closeCase(true); setTimeout(() => document.getElementById("contact").scrollIntoView({ behavior: "smooth" }), 80); });
+    el.querySelector(".cf-next").addEventListener("click", (e) => { e.preventDefault(); const n = +e.currentTarget.dataset.next; closeCase(true); openCase(n, true); });
+    open = { el, i, card };
+    el.querySelector(".cf-x").focus({ preventScroll: true });
+  }
+  function closeCase(instant) {
+    if (!open) return;
+    const { el, card } = open; open = null;
+    const v = el.querySelector("video"); if (v) v.pause();
+    const done = () => { el.remove(); if (!open) document.documentElement.style.overflow = ""; };
+    if (instant || reduceMotion) { done(); return; }
+    el.scrollTop = 0; el.classList.remove("full");
+    setRect(el, card.firstElementChild.getBoundingClientRect(), "22px");
+    setTimeout(done, 640);
+    card.focus({ preventScroll: true });
+  }
+  stack.addEventListener("click", (e) => { const c = e.target.closest(".cf-card"); if (c) openCase(+c.dataset.i); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCase(); });
+})();

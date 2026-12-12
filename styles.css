@@ -23,7 +23,7 @@ body {
 a { color: inherit; text-decoration: none; }
 .sr-only { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-.page { position: relative; overflow: hidden; min-height: 100vh; }
+.page { position: relative; overflow: hidden; overflow: clip; min-height: 100vh; }
 
 .glass {
   background: var(--glass-bg);
@@ -331,4 +331,77 @@ main { position: relative; z-index: 3; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .track { transform: none !important; animation: none !important; }
+}
+
+/* ---------- CASE FILES (mobile-first) ----------
+   Stacking cards: each sticks near the top and the next slides over it; the covered
+   card shrinks and darkens (script.js). Tap → the card grows into a full-screen case. */
+.cases { margin-top: 96px; }
+.cases-head { padding-bottom: 28px; }
+.cases-head h2 { margin: 10px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(40px, 11vw, 72px); letter-spacing: -.035em; line-height: 1; }
+.cases-stack { width: min(100%, 560px); margin: 0 auto; }
+.cf-card {
+  position: sticky; display: block; width: 100%; height: min(74svh, 760px); margin: 0 0 7svh;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.cf-card:last-child { margin-bottom: 0; }
+.cf-in { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #0d110f; transform-origin: 50% 0; }
+.cf-in video, .cf-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cf-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 28%, transparent 48%, rgba(0,0,0,.78) 100%); }
+.cf-top { position: absolute; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; }
+.cf-bottom { position: absolute; left: 18px; right: 74px; bottom: 18px; }
+.cf-mono { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6ece8; }
+.cf-name { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(40px, 12vw, 56px); letter-spacing: -.04em; line-height: .95; color: #fff; }
+.cf-tag { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: #c9d1cb; max-width: 26ch; }
+.cf-open {
+  position: absolute; right: 16px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+}
+.cf-card:focus-visible .cf-in { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* open case */
+.cf-case {
+  position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: var(--bg);
+  --t: 0px; --r: 0px; --b: 0px; --l: 0px; --rad: 0px;
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad));
+  transition: clip-path .62s cubic-bezier(.75, 0, .18, 1);
+}
+.cf-x, .cf-snd {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); z-index: 3; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer;
+  background: rgba(20,26,22,.75); border: 1px solid rgba(255,255,255,.18); opacity: 0; transition: opacity .3s .35s;
+}
+.cf-x { right: 14px; } .cf-snd { left: 14px; }
+.cf-snd .on { display: none; } .cf-snd[aria-pressed="true"] .on { display: block; } .cf-snd[aria-pressed="true"] .off { display: none; }
+.cf-case.full .cf-x, .cf-case.full .cf-snd { opacity: 1; }
+.cf-rise { opacity: 0; transform: translateY(28px); transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.cf-case.full .cf-rise { opacity: 1; transform: none; }
+.cf-case.full .cf-d1 { transition-delay: .35s; } .cf-case.full .cf-d2 { transition-delay: .45s; }
+.cf-body { width: min(100%, 640px); margin: 0 auto; padding-bottom: 4svh; }
+.cf-film { position: relative; height: 76svh; }
+.cf-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cf-film::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.cf-head { padding: 2svh 6vw 0; }
+.cf-head .cf-mono { color: var(--muted); }
+.cf-head h3 { margin: 12px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
+.cf-brief { margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #bfc8c2; max-width: 34ch; }
+.cf-brief b { color: var(--text); font-weight: 500; }
+.cf-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 6svh 4vw 0; }
+.cf-grid figure { margin: 0; border-radius: 14px; overflow: hidden; }
+.cf-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cf-g1 { grid-column: 1 / 7; aspect-ratio: 4 / 5; }
+.cf-g2 { grid-column: 1 / 5; aspect-ratio: 1; }
+.cf-g3 { grid-column: 5 / 7; aspect-ratio: 2 / 3; margin-top: min(22vw, 140px); }
+.cf-g4 { grid-column: 2 / 7; aspect-ratio: 4 / 3; }
+.cf-g5 { grid-column: 1 / 4; aspect-ratio: 3 / 4; margin-top: max(-12vw, -76px); }
+.cf-credits { margin: 8svh 0 0; padding: 0 6vw; }
+.cf-credits div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+.cf-credits dt { color: var(--muted); } .cf-credits dd { margin: 0; text-align: right; }
+.cf-ctawrap { padding: 7svh 6vw 0; }
+.cf-next { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8svh; padding: 7svh 6vw 10svh; border-top: 1px solid rgba(255,255,255,.08); color: var(--text); }
+.cf-next b { font-family: var(--display); font-weight: 500; font-size: 40px; letter-spacing: -.04em; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cf-case { transition: none; }
+  .cf-rise { transition: none; opacity: 1; transform: none; }
 }

@@ -11,6 +11,9 @@ Everything lives at the top of `script.js`:
 
 Put the video files in `assets/videos/`. The files there now are placeholder loops made from Unsplash photos (credits in `assets/videos/CREDITS.md`). Replace them with real ads (each ad: a desktop file, a smaller `-m` phone file and a `.jpg` poster). For a 16:9 ad, add `wide: true` to its entry in `ADS` and the tile becomes wide.
 
+## Case files
+`CASE_STUDIES` in `script.js`: one entry per campaign (name, category, card loop video, film with sound, poster, tagline, brief, up to 5 stills in `assets/cases/`, credits). On the page the cards stack as you scroll; tapping one grows it into a full-screen case. The current briefs, credits and stills are placeholders (stills are frames from the videos), so replace them with real copy and campaign images. Desktop shows the same layout in a centred column for now.
+
 ## Look
 - Black background with grainy green lights, painted once into a canvas (see `paintLights()` in `script.js` for positions, colours and grain). No live blur or SVG filters, so it scrolls smoothly on phones.
 - Glass elements: nav, hero frame, info cards.
