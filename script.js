@@ -2,17 +2,18 @@
    CONFIG — swap in real files when they're ready
    ========================================================= */
 
-// Hero reel (vertical videos only). Add more here; the arrows cycle through them.
+// Hero reel (vertical videos only). Plays in this order and loops; each video moves on to the
+// next when it ends. The arrows still go back and forth.
 //   src / srcMobile – files WITH audio (desktop / phone)
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
   { label: "Cascalia – watches", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
     poster: "assets/videos/hero-cascalia.jpg",  backdrop: "assets/videos/hero-cascalia-blur.jpg" },
-  { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
-    poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
   { label: "Pedl – courier app", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
     poster: "assets/videos/hero-pedl.jpg",      backdrop: "assets/videos/hero-pedl-blur.jpg" },
+  { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
+    poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
 const HERO_START_DESKTOP = 0; // Cascalia
@@ -133,7 +134,8 @@ function schedulePaint() {
 // Autoplays on load. We try WITH sound first; browsers usually block that until the
 // visitor interacts, so it falls back to muted. The bottom-right button toggles sound,
 // and the visitor's first click/tap/key anywhere turns sound on (unless they muted it).
-// Arrows switch videos; the sound setting carries over.
+// Videos play in sequence (next one starts when the current one ends) and loop;
+// arrows switch manually. The sound setting carries over.
 (function hero() {
   const v = document.getElementById("heroPlayer");
   const btn = document.getElementById("soundBtn");
@@ -206,7 +208,11 @@ function schedulePaint() {
     if (animate) { v.classList.add("is-switching"); setTimeout(swap, 180); } else swap();
   }
 
-  if (HERO_VIDEOS.length < 2) { prev.hidden = true; next.hidden = true; }
+  if (HERO_VIDEOS.length < 2) { prev.hidden = true; next.hidden = true; v.loop = true; }
+  else {
+    v.loop = false;
+    v.addEventListener("ended", () => load(idx + 1, true));   // auto-advance
+  }
   prev.addEventListener("click", (e) => { e.stopPropagation(); load(idx - 1, true); });
   next.addEventListener("click", (e) => { e.stopPropagation(); load(idx + 1, true); });
 

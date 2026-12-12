@@ -167,10 +167,12 @@ main { position: relative; z-index: 3; }
     width: 100%; min-height: 100vh; min-height: 100svh;
     padding: 13svh 9% 5svh;
   }
-  .hero-copy { gap: 0; align-items: flex-start; min-height: 100%; }
+  /* centred on phones */
+  .hero-copy { gap: 0; align-items: center; text-align: center; min-height: 100%; }
+  .headline { text-align: center; }
   .headline { font-size: min(6vw, 3.3svh); line-height: 1.2; color: #9aa49d; }
   .headline .line:first-child {
-    white-space: normal; max-width: 7ch; color: var(--text);
+    white-space: normal; max-width: 7ch; margin-inline: auto; color: var(--text);
     font-size: min(11.8vw, 6.9svh); line-height: 1.04; letter-spacing: -0.03em;
     margin-bottom: 6.5svh;
   }
