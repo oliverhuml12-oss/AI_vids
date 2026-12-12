@@ -7,14 +7,16 @@
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
+  { label: "Cascalia – watches", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
+    poster: "assets/videos/hero-cascalia.jpg",  backdrop: "assets/videos/hero-cascalia-blur.jpg" },
   { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
   { label: "Pedl – courier app", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
     poster: "assets/videos/hero-pedl.jpg",      backdrop: "assets/videos/hero-pedl-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
-const HERO_START_DESKTOP = 0; // driving school
-const HERO_START_MOBILE = 0;  // driving school
+const HERO_START_DESKTOP = 0; // Cascalia
+const HERO_START_MOBILE = 0;  // Cascalia
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -26,6 +28,7 @@ const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/vide
 // v = version tag; bump it when you replace a file with the same name (busts browser caches)
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
+  { label: "Cascalia – watches",  ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle – Wood Cabin", ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
@@ -37,7 +40,6 @@ const ADS = [
   { label: "Pet food",       ...clip("08") },
   { label: "Bar",            ...clip("09") },
   { label: "Concert",        ...clip("10") },
-  { label: "Shoes",          ...clip("11") },
 ];
 
 /* ========================================================= */
