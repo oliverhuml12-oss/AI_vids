@@ -152,6 +152,9 @@ main { position: relative; z-index: 3; }
 .sound[aria-pressed="true"] .sound-label { display: none; }
 .hero-video video { cursor: pointer; }
 
+/* desktop / phone-only text */
+.m-only { display: none; }
+
 /* hero strip + reel slot exist only in the phone layout */
 .hero-strip { display: none; }
 .reel-slot:empty { display: none; }
@@ -171,9 +174,10 @@ main { position: relative; z-index: 3; }
   .hero-copy { gap: 0; align-items: center; text-align: center; min-height: 100%; }
   .headline { text-align: center; }
   .headline { font-size: min(6vw, 3.3svh); line-height: 1.2; color: #9aa49d; }
+  /* two lines: "Scroll-stopping" / "advertisements." */
   .headline .line:first-child {
-    white-space: normal; max-width: 7ch; margin-inline: auto; color: var(--text);
-    font-size: min(11.8vw, 6.9svh); line-height: 1.04; letter-spacing: -0.03em;
+    white-space: normal; max-width: none; margin-inline: auto; color: var(--text);
+    font-size: min(9.4vw, 5.6svh); line-height: 1.04; letter-spacing: -0.03em;
     margin-bottom: 6.5svh;
   }
   .headline .line + .line { font-size: inherit; letter-spacing: -0.01em; }
@@ -197,6 +201,7 @@ main { position: relative; z-index: 3; }
     font-size: min(6.4vw, 3.3svh, 24px); font-weight: 400;
   }
   .d-only { display: none; }
+  .m-only { display: block; }
   /* desktop strips section off on phones */
   .work { display: none; }
   /* big video player in its own section after the info boxes */
