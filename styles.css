@@ -160,28 +160,29 @@ main { position: relative; z-index: 3; }
    info boxes, then the big video player. No crossing strips. ---------- */
 @media (max-width: 820px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr); align-content: center;
-    min-height: 100vh; min-height: 100svh; padding: 84px 0 28px;
+    grid-template-columns: minmax(0, 1fr); align-content: stretch;
+    min-height: 100vh; min-height: 100svh; padding: 80px 0 32px;
   }
-  .hero-copy { gap: 0; align-items: stretch; }
+  /* headline at the top, strip in the middle, button at the bottom: more air */
+  .hero-copy { gap: 0; align-items: flex-start; justify-content: space-between; min-height: 100%; }
   .headline { font-size: 22px; }
   /* first line huge, breaks into "Scroll- / stopping / ads." */
   .headline .line:first-child {
     white-space: normal; max-width: 7ch;
-    font-size: min(17vw, 10vh); line-height: .92; letter-spacing: -0.045em; margin-bottom: 14px;
+    font-size: min(16vw, 9vh); line-height: .92; letter-spacing: -0.045em; margin-bottom: 12px;
   }
   .headline .line + .line { font-size: min(6vw, 3.6vh); }
   .hero-sub { display: none; }
   .hero-strip {
-    display: block; width: 100vw; margin: 34px 0 34px calc(50% - 50vw);
+    display: block; width: 100vw; margin: 24px 0 24px calc(50% - 50vw);
     transform: rotate(-6deg); overflow: hidden;
   }
   .hero-strip .track { display: flex; width: max-content; gap: 0; animation: strip-ltr 46s linear infinite; }
   .hero-strip:not(.in-view) .track { animation-play-state: paused; }
-  .hero-strip .ad { --tile: min(30vw, 17vh); margin-right: 10px; border-radius: 16px; }
-  .hero-cta { gap: 10px; flex-wrap: nowrap; }
-  .btn-primary, .btn-outline { min-height: 48px; padding: 0 18px; font-size: 14px; }
-  .btn-primary { flex: 1 1 auto; }
+  .hero-strip .ad { --tile: min(21vw, 11.5vh); margin-right: 8px; border-radius: 12px; }
+  /* one slim button on phones */
+  .hero-cta .btn-outline { display: none; }
+  .btn-primary { min-height: 42px; padding: 0 20px; font-size: 14px; }
   /* desktop strips section off on phones */
   .work { display: none; }
   /* big video player in its own section after the info boxes */
@@ -189,10 +190,7 @@ main { position: relative; z-index: 3; }
   .reel-slot .hero-video { height: auto; border-radius: 24px; justify-self: auto; }
   .info { padding-top: 24px; }
 }
-@media (max-width: 380px) {
-  .btn-primary, .btn-outline { padding: 0 14px; font-size: 13px; }
-  .hero-cta { gap: 8px; }
-}
+
 
 
 /* Rotating phrase: all phrases share one grid cell; letters swap with a staggered blur-rise.
