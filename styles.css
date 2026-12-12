@@ -159,30 +159,42 @@ main { position: relative; z-index: 3; }
 /* ---------- PHONES (layout D): big headline, one moving strip, buttons — then
    info boxes, then the big video player. No crossing strips. ---------- */
 @media (max-width: 820px) {
+  /* no top bar on phones: the first screen is only headline, strip and button */
+  .nav-wrap { display: none; }
+  /* proportions taken from the approved sketch (292×600 frame) */
   .hero {
     grid-template-columns: minmax(0, 1fr); align-content: stretch;
-    min-height: 100vh; min-height: 100svh; padding: 80px 0 32px;
+    width: 100%; min-height: 100vh; min-height: 100svh;
+    padding: 13svh 9% 5svh;
   }
-  /* headline at the top, strip in the middle, button at the bottom: more air */
-  .hero-copy { gap: 0; align-items: flex-start; justify-content: space-between; min-height: 100%; }
-  .headline { font-size: 22px; }
-  /* first line huge, breaks into "Scroll- / stopping / ads." */
+  .hero-copy { gap: 0; align-items: flex-start; min-height: 100%; }
+  .headline { font-size: min(6vw, 3.3svh); line-height: 1.2; color: #9aa49d; }
   .headline .line:first-child {
-    white-space: normal; max-width: 7ch;
-    font-size: min(16vw, 9vh); line-height: .92; letter-spacing: -0.045em; margin-bottom: 12px;
+    white-space: normal; max-width: 7ch; color: var(--text);
+    font-size: min(11.8vw, 6.9svh); line-height: 1.04; letter-spacing: -0.03em;
+    margin-bottom: 6.5svh;
   }
-  .headline .line + .line { font-size: min(6vw, 3.6vh); }
+  .headline .line + .line { font-size: inherit; letter-spacing: -0.01em; }
   .hero-sub { display: none; }
   .hero-strip {
-    display: block; width: 100vw; margin: 24px 0 24px calc(50% - 50vw);
-    transform: rotate(-6deg); overflow: hidden;
+    display: block; width: 100vw; margin: 7svh 0 0 calc(-9vw / 0.82);
+    margin-left: -9vw; transform: rotate(-5deg); overflow: hidden;
   }
-  .hero-strip .track { display: flex; width: max-content; gap: 0; animation: strip-ltr 46s linear infinite; }
+  .hero-strip .track { display: flex; width: max-content; gap: 0; animation: strip-ltr 50s linear infinite; }
   .hero-strip:not(.in-view) .track { animation-play-state: paused; }
-  .hero-strip .ad { --tile: min(21vw, 11.5vh); margin-right: 8px; border-radius: 12px; }
-  /* one slim button on phones */
+  /* tall tiles; every ad cropped to the same shape here (wide ones too) */
+  .hero-strip .track .ad, .hero-strip .track .ad.wide {
+    width: 26vw; height: min(51vw, 27svh); aspect-ratio: auto;
+    margin-right: 4.5vw; border-radius: 12px;
+  }
+  /* one big pill at the bottom */
+  .hero-cta { margin-top: auto; }
   .hero-cta .btn-outline { display: none; }
-  .btn-primary { min-height: 42px; padding: 0 20px; font-size: 14px; }
+  .hero-cta .btn-primary {
+    min-height: min(8.5svh, 64px); padding: 0 6.5vw; border-radius: 999px;
+    font-size: min(6.4vw, 3.3svh, 24px); font-weight: 400;
+  }
+  .d-only { display: none; }
   /* desktop strips section off on phones */
   .work { display: none; }
   /* big video player in its own section after the info boxes */
