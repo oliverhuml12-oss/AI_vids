@@ -396,10 +396,8 @@ main { position: relative; z-index: 3; }
   height: min(calc(100vw / var(--ar)), 100svh);
 }
 .cf-film video { height: 100%; width: auto; max-width: 100%; aspect-ratio: var(--ar); object-fit: contain; display: block; }
-/* black fade over the top (under the buttons) and the bottom of the film */
-.cf-film::before, .cf-film::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
-.cf-film::before { top: 0; height: 18%; background: linear-gradient(180deg, rgba(4,6,5,.85), rgba(4,6,5,0)); }
-.cf-film::after { bottom: 0; height: 24%; background: linear-gradient(0deg, var(--bg), rgba(4,6,5,0)); }
+/* black fade over the bottom of the film */
+.cf-film::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; z-index: 1; pointer-events: none; background: linear-gradient(0deg, var(--bg), rgba(4,6,5,0)); }
 .cf-head { padding: 2svh 6vw 0; }
 .cf-head .cf-mono { color: var(--muted); }
 .cf-head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
@@ -436,17 +434,12 @@ main { position: relative; z-index: 3; }
   .cf-open { transition: background .2s, transform .3s; }
   .cf-card:hover .cf-open { background: var(--text); color: #06110a; transform: rotate(45deg); }
 
-  .cf-body { width: 100%; display: grid; grid-template-columns: min(calc(100vh * var(--ar) + 12vw), 60vw) minmax(0, 1fr); align-items: start; padding-bottom: 0; }
-  /* film full height (top to bottom), never cropped; to its right a blurred strip of its own
-     colours fades into the page, so the fade never covers the video */
+  .cf-body { width: 100%; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: start; padding-bottom: 0; }
+  /* film fills the left column top to bottom (cropped to fit), black fade on its right side */
   .cf-film { position: sticky; top: 0; height: 100vh; display: block; overflow: hidden; background: var(--bg); }
-  .cf-film video { position: absolute; left: 0; top: 0; z-index: 2; height: 100%; width: auto; max-width: calc(100% - 6vw); }
-  /* blurred copy of the film's colours behind, so the edge of the video melts into it */
-  .cf-film::before { top: -6%; bottom: -6%; left: -6%; right: -6%; height: auto; z-index: 0;
-    background: var(--bd) left center / cover no-repeat; filter: blur(28px) saturate(1.15) brightness(1.15); }
-  /* …then that colour fades into the page on the right (only over the strip, never over the video) */
-  .cf-film::after { top: 0; bottom: 0; height: auto; left: min(calc(100vh * var(--ar)), calc(100% - 6vw)); right: 0; z-index: 1;
-    background: linear-gradient(90deg, rgba(4,6,5,0) 0%, rgba(4,6,5,.5) 38%, var(--bg) 94%); }
+  .cf-film video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .cf-film::after { top: 0; bottom: 0; left: auto; right: 0; width: 30%; height: auto; z-index: 1;
+    background: linear-gradient(90deg, rgba(4,6,5,0), var(--bg)); }
   .cf-content { padding: 14vh 0 0; min-width: 0; }
   .cf-head { padding: 0 6vw 0 4vw; max-width: 760px; }
   .cf-head h3 { font-size: clamp(56px, 6vw, 96px); }

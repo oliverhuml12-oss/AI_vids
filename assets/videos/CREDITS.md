@@ -1,13 +1,7 @@
-# Placeholder video credits
+# Videos
 
-The placeholder ad loops (`ad-*`) are slow camera moves over photos from Unsplash (free to use, Unsplash License). Replace them with real ads.
+All videos in the hero and the moving strips are the agency's own ads (the stock-photo placeholder loops have been removed, so no third-party photos are used).
 
-| picsum id | Photographer | Source |
-|---|---|---|
-| 1060 | Karl Fredrickson | https://unsplash.com/photos/TYIzeCiZ_60 |
-| 237 | André Spieker | https://unsplash.com/photos/8wTPqxlnKM4 |
-| 1062 | Matthew Wiebe | https://unsplash.com/photos/2Ts5HnA67k8 |
-| 395 | Dogancan Ozturan | https://unsplash.com/photos/94taEmdowRw |
-| 452 | Desi Mendoza | https://unsplash.com/photos/CuSHBGBdXc0 |
+Files: `vacier` (jewellery brand), `cascalia` (watchmaker), `candle-1` and `candle-2` (candle brand), `autoskola` (driving school), `pivo` (craft brewery) and `pedl` (courier app). The site itself shows only generic names.
 
-`candle-1`, `candle-2` (Wood Cabin candles), `autoskola` (driving school), `pivo` (Pivo Dva beer) `pedl` (Pedl courier app) `cascalia` (Cascalia watches) and `vacier` (Vacier jewellery) are real ads, not placeholders.
+The case-study stills in `assets/cases/` are frames taken from these videos, used as placeholders until the real campaign images are in.

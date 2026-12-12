@@ -27,7 +27,6 @@ const HERO_START_MOBILE = 0;  // jewellery brand
 //   poster    – still frame shown until the video starts
 //   wide      – true for 16:9 ads: tile keeps the same height, gets wider
 // Current files are PLACEHOLDER loops made from Unsplash photos (see assets/videos/CREDITS.md).
-const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/videos/ad-${n}-m.mp4`, poster: `assets/videos/ad-${n}.jpg` });
 // v = version tag; bump it when you replace a file with the same name (busts browser caches)
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
@@ -35,14 +34,9 @@ const ADS = [
   { label: "Watchmaker",          ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle brand",        ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
-  { label: "Coffee roaster", ...clip("02") },
   { label: "Craft brewery",       ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
   { label: "Courier app",         ...real("pedl") },       // real ad
   { label: "Candle brand – scents", ...real("candle-2") },  // real ad
-  { label: "Pet shop",       ...clip("07") },
-  { label: "Pet food",       ...clip("08") },
-  { label: "Bar",            ...clip("09") },
-  { label: "Concert",        ...clip("10") },
 ];
 
 
@@ -392,7 +386,8 @@ if (phoneLayout) {
      - small mobile video files, loaded/played only while on screen */
   tracks.forEach((t) => {
     const front = t.dataset.dir === "1";
-    const set = front ? ADS.slice(0, 6) : ADS.slice(6, 12);
+    const half = Math.ceil(ADS.length / 2);
+    const set = ADS.length < 8 ? (front ? ADS : ADS.slice(half).concat(ADS.slice(0, half))) : (front ? ADS.slice(0, half) : ADS.slice(half));
     const frag = document.createDocumentFragment();
     [0, 1].forEach(() => set.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
     t.appendChild(frag);
@@ -401,7 +396,8 @@ if (phoneLayout) {
   /* DESKTOP: scroll-driven strips, video in both (back strip starts halfway through the list) */
   tracks.forEach((t) => {
     const front = t.dataset.dir === "1";
-    const list = front ? ADS : ADS.slice(6).concat(ADS.slice(0, 6));
+    const half = Math.ceil(ADS.length / 2);
+    const list = front ? ADS : ADS.slice(half).concat(ADS.slice(0, half));
     const frag = document.createDocumentFragment();
     for (let r = 0; r < 3; r++) list.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: false })));
     t.appendChild(frag);
