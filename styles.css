@@ -384,7 +384,7 @@ main { position: relative; z-index: 3; }
 .cf-film::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .cf-head { padding: 2svh 6vw 0; }
 .cf-head .cf-mono { color: var(--muted); }
-.cf-head h3 { margin: 12px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
+.cf-head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
 .cf-brief { margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #bfc8c2; max-width: 34ch; }
 .cf-brief b { color: var(--text); font-weight: 500; }
 .cf-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 6svh 4vw 0; }

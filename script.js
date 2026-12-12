@@ -81,14 +81,17 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 const isSmall = window.matchMedia("(max-width: 820px)").matches;
 // "lite" = phones/tablets: set by the inline script in <head>
 const isLite = document.documentElement.classList.contains("lite");
-// phone layout (D): big headline + one strip in the first screen, video player after the info boxes
+// phone layout (D): big headline + one strip in the first screen, case studies after the info boxes
 const phoneLayout = window.matchMedia("(max-width: 820px)").matches;
+// phones: no big video player — the "Selected work" case studies take its place (after the info boxes)
 if (phoneLayout) {
   const slot = document.getElementById("reel");
+  const cases = document.getElementById("cases");
   const frameEl = document.getElementById("heroVideo");
-  if (slot && frameEl) slot.appendChild(frameEl);
+  if (frameEl) frameEl.remove();                 // never loads the hero videos on phones
+  if (slot && cases) slot.replaceWith(cases);
   const work = document.querySelector('.hero-cta a[href="#work"]');
-  if (work) work.setAttribute("href", "#reel");
+  if (work) work.setAttribute("href", "#cases");
 }
 
 // Older Safari (< 14) only has addListener on media queries
@@ -122,8 +125,8 @@ function paintLights() {
     // [x, y, radius, rgb, strength]
     [W * 0.06, top("top") + 40,                        R * 1.05, [31, 224, 122], 0.42],
     [W * 0.98, top("top") + height("top") * 0.62,      R,        [168, 255, 62], 0.2],
-    [W * 0.86, top(phoneLayout ? "reel" : "work") + height(phoneLayout ? "reel" : "work") * 0.35, R * 0.9,  [31, 224, 122], 0.32],
-    [W * 0.14, top(phoneLayout ? "reel" : "work") + height(phoneLayout ? "reel" : "work") * 0.95, R * 0.85, [11, 143, 85],  0.5],
+    [W * 0.86, top(phoneLayout ? "cases" : "work") + height(phoneLayout ? "cases" : "work") * 0.35, R * 0.9,  [31, 224, 122], 0.32],
+    [W * 0.14, top(phoneLayout ? "cases" : "work") + height(phoneLayout ? "cases" : "work") * 0.95, R * 0.85, [11, 143, 85],  0.5],
     [W * 0.5,  top("contact") - 180,                   R * 0.8,  [31, 224, 122], 0.18],
     [W * 0.55, top("contact") + height("contact") * 0.4, R * 1.1, [31, 224, 122], 0.2],
   ];
@@ -524,7 +527,6 @@ schedulePaint();
         <figure class="cf-film" style="margin:0"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} film"></video></figure>
         <div class="cf-content">
         <div class="cf-head cf-rise cf-d1">
-          <p class="cf-mono" style="margin:0">${num(i)} / ${c.cat} — ${c.kind} — ${c.year}</p>
           <h3>${c.name}</h3>
           <p class="cf-brief">${c.brief}</p>
         </div>
