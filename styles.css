@@ -135,6 +135,12 @@ main { position: relative; z-index: 3; }
 .hero-nav.prev { left: 16px; }
 .hero-nav.next { right: 16px; }
 .hero-nav[hidden] { display: none; }
+/* story-style progress lines (desktop hero) */
+.reel-bars { position: absolute; top: 14px; left: 14px; right: 14px; z-index: 4; display: flex; gap: 4px; }
+.reel-bars[hidden] { display: none; }
+.reel-bar { flex: 1; height: 14px; padding: 5px 0; background: none; border: 0; cursor: pointer; }
+.reel-bar::before { content: ""; display: block; height: 3px; border-radius: 3px; background: rgba(255,255,255,.32); }
+.reel-bar i { display: block; height: 3px; margin-top: -3px; border-radius: 3px; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
 .hero-video::after { z-index: 2; content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, transparent 30%, transparent 70%, rgba(0,0,0,.35) 100%); pointer-events: none; }
 .sound {
   position: absolute; right: 16px; bottom: 16px; z-index: 3;
@@ -385,11 +391,15 @@ main { position: relative; z-index: 3; }
 .cf-case.full .cf-d1 { transition-delay: .35s; } .cf-case.full .cf-d2 { transition-delay: .45s; }
 .cf-body { width: min(100%, 640px); margin: 0 auto; padding-bottom: 4svh; }
 .cf-film {
-  /* the whole film, never cropped: its own shape, as big as fits under the buttons */
-  position: relative; cursor: pointer; display: flex; justify-content: center; background: #000;
-  padding-top: 72px; height: min(calc(72px + 100vw / var(--ar)), 100svh);
+  /* the whole film, never cropped: its own shape, as big as fits the screen */
+  position: relative; cursor: pointer; display: flex; justify-content: center; background: var(--bg);
+  height: min(calc(100vw / var(--ar)), 100svh);
 }
 .cf-film video { height: 100%; width: auto; max-width: 100%; aspect-ratio: var(--ar); object-fit: contain; display: block; }
+/* black fade over the top (under the buttons) and the bottom of the film */
+.cf-film::before, .cf-film::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.cf-film::before { top: 0; height: 18%; background: linear-gradient(180deg, rgba(4,6,5,.85), rgba(4,6,5,0)); }
+.cf-film::after { bottom: 0; height: 24%; background: linear-gradient(0deg, var(--bg), rgba(4,6,5,0)); }
 .cf-head { padding: 2svh 6vw 0; }
 .cf-head .cf-mono { color: var(--muted); }
 .cf-head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
@@ -417,7 +427,8 @@ main { position: relative; z-index: 3; }
   .cases { margin-top: 140px; }
   .cases-head { padding-bottom: 48px; }
   .cases-stack { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: start; }
-  .cf-card { position: relative; top: auto !important; height: auto; aspect-ratio: 3 / 4.3; margin: 0; }
+  .cf-card { position: relative; top: auto !important; height: auto; aspect-ratio: 3 / 4.3; margin: 0; container-type: inline-size; }
+  .cf-name { white-space: nowrap; font-size: min(40px, 8.4cqi); }
   .cf-card:nth-child(3n + 2) { margin-top: 80px; }
   .cf-card:nth-child(3n + 3) { margin-top: 28px; }
   .cf-in { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -425,9 +436,17 @@ main { position: relative; z-index: 3; }
   .cf-open { transition: background .2s, transform .3s; }
   .cf-card:hover .cf-open { background: var(--text); color: #06110a; transform: rotate(45deg); }
 
-  .cf-body { width: 100%; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: start; padding-bottom: 0; }
-  .cf-film { position: sticky; top: 0; height: 100vh; padding: 80px 32px 32px; align-items: center; background: var(--bg); }
-  .cf-film video { height: auto; max-height: 100%; width: auto; max-width: 100%; border-radius: 18px; }
+  .cf-body { width: 100%; display: grid; grid-template-columns: min(calc(100vh * var(--ar) + 12vw), 60vw) minmax(0, 1fr); align-items: start; padding-bottom: 0; }
+  /* film full height (top to bottom), never cropped; to its right a blurred strip of its own
+     colours fades into the page, so the fade never covers the video */
+  .cf-film { position: sticky; top: 0; height: 100vh; display: block; overflow: hidden; background: var(--bg); }
+  .cf-film video { position: absolute; left: 0; top: 0; z-index: 2; height: 100%; width: auto; max-width: calc(100% - 6vw); }
+  /* blurred copy of the film's colours behind, so the edge of the video melts into it */
+  .cf-film::before { top: -6%; bottom: -6%; left: -6%; right: -6%; height: auto; z-index: 0;
+    background: var(--bd) left center / cover no-repeat; filter: blur(28px) saturate(1.15) brightness(1.15); }
+  /* …then that colour fades into the page on the right (only over the strip, never over the video) */
+  .cf-film::after { top: 0; bottom: 0; height: auto; left: min(calc(100vh * var(--ar)), calc(100% - 6vw)); right: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(4,6,5,0) 0%, rgba(4,6,5,.5) 38%, var(--bg) 94%); }
   .cf-content { padding: 14vh 0 0; min-width: 0; }
   .cf-head { padding: 0 6vw 0 4vw; max-width: 760px; }
   .cf-head h3 { font-size: clamp(56px, 6vw, 96px); }

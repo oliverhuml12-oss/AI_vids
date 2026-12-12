@@ -10,7 +10,7 @@
 const HERO_VIDEOS = [
   { label: "Jewellery brand – New Year ad set", aspect: 9 / 16, src: "assets/videos/hero-vacier.mp4", srcMobile: "assets/videos/hero-vacier-m.mp4",
     poster: "assets/videos/hero-vacier.jpg",    backdrop: "assets/videos/hero-vacier-blur.jpg" },
-  { label: "Watch company – launch campaign", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
+  { label: "Watchmaker – launch campaign", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
     poster: "assets/videos/hero-cascalia.jpg",  backdrop: "assets/videos/hero-cascalia-blur.jpg" },
   { label: "Courier app – recruitment ad set", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
     poster: "assets/videos/hero-pedl.jpg",      backdrop: "assets/videos/hero-pedl-blur.jpg" },
@@ -32,7 +32,7 @@ const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/vide
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
   { label: "Jewellery brand",     ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
-  { label: "Watch company",       ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
+  { label: "Watchmaker",          ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle brand",        ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
@@ -52,19 +52,19 @@ const ADS = [
 // Names are generic on purpose (no client brand names on the site).
 // PLACEHOLDER COPY: taglines and briefs are drafts. Replace them with the real story.
 const CASE_STUDIES = [
-  { name: "Jewellery brand", aspect: 9 / 16,
+  { name: "Jewellery brand", aspect: 9 / 16, backdrop: "assets/videos/hero-vacier-blur.jpg",
     loop: "assets/videos/vacier.mp4", loopMobile: "assets/videos/vacier-m.mp4",
     film: "assets/videos/hero-vacier.mp4", filmMobile: "assets/videos/hero-vacier-m.mp4", poster: "assets/videos/hero-vacier.jpg",
     tag: "A New Year's ad set for men's jewellery.",
     brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
     stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg`) },
-  { name: "Watch company", aspect: 9 / 16,
+  { name: "Watchmaker", aspect: 9 / 16, backdrop: "assets/videos/hero-cascalia-blur.jpg",
     loop: "assets/videos/cascalia.mp4", loopMobile: "assets/videos/cascalia-m.mp4",
     film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
     tag: "A launch campaign with quiet luxury.",
-    brief: "<b>The brief:</b> a launch campaign for a young watch company that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
+    brief: "<b>The brief:</b> a launch campaign for a young watchmaker that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
     stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg`) },
-  { name: "Courier app", aspect: 3 / 4,
+  { name: "Courier app", aspect: 3 / 4, backdrop: "assets/videos/hero-pedl-blur.jpg",
     loop: "assets/videos/pedl.mp4", loopMobile: "assets/videos/pedl-m.mp4",
     film: "assets/videos/hero-pedl.mp4", filmMobile: "assets/videos/hero-pedl-m.mp4", poster: "assets/videos/hero-pedl.jpg",
     tag: "A recruitment ad set for riders.",
@@ -232,6 +232,7 @@ function schedulePaint() {
       v.src = (phone && item.srcMobile) || item.src;
       backdrop.src = item.backdrop || item.poster || "";
       v.setAttribute("aria-label", item.label || "Featured ad");
+      if (typeof drawBars === "function") drawBars();
       if (inView && !reduceMotion) start();
       const show = () => { v.classList.remove("is-switching"); v.removeEventListener("loadeddata", show); };
       v.addEventListener("loadeddata", show);
@@ -240,7 +241,22 @@ function schedulePaint() {
     if (animate) { v.classList.add("is-switching"); setTimeout(swap, 180); } else swap();
   }
 
-  if (HERO_VIDEOS.length < 2) { prev.hidden = true; next.hidden = true; v.loop = true; }
+  // story-style progress lines across the top: one per video, the current one fills left → right
+  const bars = document.createElement("div");
+  bars.className = "reel-bars";
+  bars.innerHTML = HERO_VIDEOS.map((it, k) => `<button type="button" class="reel-bar" aria-label="Play ${it.label}"><i></i></button>`).join("");
+  frame.appendChild(bars);
+  const fills = [...bars.querySelectorAll("i")];
+  bars.querySelectorAll(".reel-bar").forEach((b, k) => b.addEventListener("click", (e) => { e.stopPropagation(); if (k !== idx) load(k, true); }));
+  let barRaf = 0;
+  const drawBars = () => {
+    const p = v.duration ? Math.min(v.currentTime / v.duration, 1) : 0;
+    fills.forEach((f, k) => { f.style.transform = `scaleX(${k < idx ? 1 : k === idx ? p : 0})`; });
+    barRaf = !v.paused ? requestAnimationFrame(drawBars) : 0;
+  };
+  ["play", "seeked", "loadeddata", "pause"].forEach((ev) => v.addEventListener(ev, () => { cancelAnimationFrame(barRaf); drawBars(); }));
+
+  if (HERO_VIDEOS.length < 2) { prev.hidden = true; next.hidden = true; v.loop = true; bars.hidden = true; }
   else {
     v.loop = false;
     v.addEventListener("ended", () => load(idx + 1, true));   // auto-advance
@@ -522,8 +538,8 @@ schedulePaint();
         <svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
       </button>
       <button class="cf-x" type="button" aria-label="Close case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="cf-body">
-        <figure class="cf-film" style="margin:0;--ar:${c.aspect || 9 / 16}"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} campaign film, tap for sound"></video></figure>
+      <div class="cf-body" style="--ar:${c.aspect || 9 / 16};--bd:url('${c.backdrop || c.poster}')">
+        <figure class="cf-film" style="margin:0"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} campaign film, tap for sound"></video></figure>
         <div class="cf-content">
         <div class="cf-head cf-rise cf-d1">
           <h3>${c.name}</h3>
