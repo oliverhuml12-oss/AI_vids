@@ -8,18 +8,18 @@
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
-  { label: "Vacier – jewellery", aspect: 9 / 16, src: "assets/videos/hero-vacier.mp4", srcMobile: "assets/videos/hero-vacier-m.mp4",
+  { label: "Jewellery brand – New Year ad set", aspect: 9 / 16, src: "assets/videos/hero-vacier.mp4", srcMobile: "assets/videos/hero-vacier-m.mp4",
     poster: "assets/videos/hero-vacier.jpg",    backdrop: "assets/videos/hero-vacier-blur.jpg" },
-  { label: "Cascalia – watches", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
+  { label: "Watch company – launch campaign", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
     poster: "assets/videos/hero-cascalia.jpg",  backdrop: "assets/videos/hero-cascalia-blur.jpg" },
-  { label: "Pedl – courier app", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
+  { label: "Courier app – recruitment ad set", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
     poster: "assets/videos/hero-pedl.jpg",      backdrop: "assets/videos/hero-pedl-blur.jpg" },
   { label: "Driving school",   aspect: 3 / 4,  src: "assets/videos/hero-autoskola.mp4", srcMobile: "assets/videos/hero-autoskola-m.mp4",
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
-const HERO_START_DESKTOP = 0; // Vacier
-const HERO_START_MOBILE = 0;  // Vacier
+const HERO_START_DESKTOP = 0; // jewellery brand
+const HERO_START_MOBILE = 0;  // jewellery brand
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -31,14 +31,14 @@ const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/vide
 // v = version tag; bump it when you replace a file with the same name (busts browser caches)
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
-  { label: "Vacier – jewellery",  ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
-  { label: "Cascalia – watches",  ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
-  { label: "Candle – Wood Cabin", ...real("candle-1") },  // real ad
+  { label: "Jewellery brand",     ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
+  { label: "Watch company",       ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
+  { label: "Candle brand",        ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
-  { label: "Pivo Dva – beer", ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
-  { label: "Pedl – courier app", ...real("pedl") },       // real ad
-  { label: "Candle – scents",    ...real("candle-2") },  // real ad
+  { label: "Craft brewery",       ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
+  { label: "Courier app",         ...real("pedl") },       // real ad
+  { label: "Candle brand – scents", ...real("candle-2") },  // real ad
   { label: "Pet shop",       ...clip("07") },
   { label: "Pet food",       ...clip("08") },
   { label: "Bar",            ...clip("09") },
@@ -47,32 +47,29 @@ const ADS = [
 
 
 // ---------- Case files (lower part of the page) ----------
-// One entry per campaign. Cards show `loop` (muted); the opened case plays `film` (with sound
-// on request) and shows up to 5 `stills` in a staggered collage.
-// PLACEHOLDER COPY: tagline and brief below are drafts — replace with the real story.
-// (credits are kept in the data but not shown at the moment)
+// One entry per campaign. Cards show `loop` (muted); the opened case plays `film` (whole frame,
+// never cropped, shaped by `aspect`; tap it for sound) and shows up to 5 `stills` in a staggered collage.
+// Names are generic on purpose (no client brand names on the site).
+// PLACEHOLDER COPY: taglines and briefs are drafts. Replace them with the real story.
 const CASE_STUDIES = [
-  { name: "Vacier", cat: "Jewellery", kind: "Sale campaign", year: "2026",
+  { name: "Jewellery brand", aspect: 9 / 16,
     loop: "assets/videos/vacier.mp4", loopMobile: "assets/videos/vacier-m.mp4",
     film: "assets/videos/hero-vacier.mp4", filmMobile: "assets/videos/hero-vacier-m.mp4", poster: "assets/videos/hero-vacier.jpg",
-    tag: "Silver, sea and silence.",
-    brief: "<b>The brief:</b> announce the New Year's sale without shouting, so the jewellery still feels premium. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg`),
-    credits: [["Client", "Vacier"], ["Format", "9:16 · 0:16"], ["Direction", "thinkerlab"], ["Delivered", "[film, stills]"]] },
-  { name: "Cascalia", cat: "Watches", kind: "Brand film", year: "2026",
+    tag: "A New Year's ad set for men's jewellery.",
+    brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg`) },
+  { name: "Watch company", aspect: 9 / 16,
     loop: "assets/videos/cascalia.mp4", loopMobile: "assets/videos/cascalia-m.mp4",
     film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
-    tag: "Quiet luxury, in eleven seconds.",
-    brief: "<b>The brief:</b> make a young watch brand feel heritage-old without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the launch.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg`),
-    credits: [["Client", "Cascalia"], ["Format", "9:16 · 0:11"], ["Direction", "thinkerlab"], ["Delivered", "[film, cut-downs, stills]"]] },
-  { name: "Pedl", cat: "Courier app", kind: "Launch ad", year: "2026",
+    tag: "A launch campaign with quiet luxury.",
+    brief: "<b>The brief:</b> a launch campaign for a young watch company that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg`) },
+  { name: "Courier app", aspect: 3 / 4,
     loop: "assets/videos/pedl.mp4", loopMobile: "assets/videos/pedl-m.mp4",
     film: "assets/videos/hero-pedl.mp4", filmMobile: "assets/videos/hero-pedl-m.mp4", poster: "assets/videos/hero-pedl.jpg",
-    tag: "Ride and earn for what you love.",
-    brief: "<b>The brief:</b> recruit couriers by showing the life, not the job. <b>What we made:</b> an 18-second recruitment ad with the app screens built into the story.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/pedl-${i}.jpg`),
-    credits: [["Client", "Pedl"], ["Format", "3:4 · 0:18"], ["Direction", "thinkerlab"], ["Delivered", "[ad, app scenes, stills]"]] },
+    tag: "A recruitment ad set for riders.",
+    brief: "<b>The brief:</b> a recruitment campaign for a courier app. Show the life, not the job. <b>What we made:</b> an 18-second ad with the app screens built into the story, plus stills for the ad set.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/pedl-${i}.jpg`) },
 ];
 
 /* ========================================================= */
@@ -259,15 +256,17 @@ function schedulePaint() {
     if (v.muted || v.paused) { userMuted = false; playWithSound(); }
     else { userMuted = true; wantSound = false; v.muted = true; render(); }
   });
-  v.addEventListener("click", (e) => { e.stopPropagation(); btn.click(); });
+  // tap anywhere on the video frame (not on the arrows/sound button) = sound on/off
+  frame.addEventListener("click", (e) => { if (e.target.closest("button")) return; e.stopPropagation(); btn.click(); });
   ["volumechange", "play", "pause"].forEach((ev) => v.addEventListener(ev, render));
   v.addEventListener("loadedmetadata", () => {
     if (!HERO_VIDEOS[idx].aspect && v.videoWidth) { aspect = v.videoWidth / v.videoHeight; fit(true); }
   });
 
   // first interaction anywhere on the page → sound on
-  const firstGesture = () => {
+  const firstGesture = (e) => {
     ["click", "touchend", "keydown"].forEach((ev) => document.removeEventListener(ev, firstGesture, true));
+    if (e && e.target && frame.contains(e.target)) return;   // taps on the video itself are handled by the frame
     if (!userMuted && v.muted) playWithSound();
   };
   ["click", "touchend", "keydown"].forEach((ev) => document.addEventListener(ev, firstGesture, true));
@@ -473,7 +472,7 @@ schedulePaint();
   const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
   stack.innerHTML = CASE_STUDIES.map((c, i) => `
-    <button class="cf-card" data-i="${i}" style="top:calc(9svh + ${i * 14}px)" aria-label="Open case: ${c.name}">
+    <button class="cf-card" data-i="${i}" style="top:calc(9svh + ${i * 14}px)" aria-label="Open campaign: ${c.name}">
       <span class="cf-in">
         <video muted loop playsinline preload="none" poster="${c.poster}" data-src="${(small && c.loopMobile) || c.loop}" aria-hidden="true"></video>
         <span class="cf-shade"></span>
@@ -524,7 +523,7 @@ schedulePaint();
       </button>
       <button class="cf-x" type="button" aria-label="Close case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="cf-body">
-        <figure class="cf-film" style="margin:0"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} film"></video></figure>
+        <figure class="cf-film" style="margin:0;--ar:${c.aspect || 9 / 16}"><video muted loop playsinline autoplay poster="${c.poster}" src="${(small && c.filmMobile) || c.film}" aria-label="${c.name} campaign film, tap for sound"></video></figure>
         <div class="cf-content">
         <div class="cf-head cf-rise cf-d1">
           <h3>${c.name}</h3>
@@ -545,7 +544,7 @@ schedulePaint();
     const c = CASE_STUDIES[i], card = cards[i];
     if (heroPlayer && !heroPlayer.paused) heroPlayer.pause();
     const el = document.createElement("div");
-    el.className = "cf-case"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", c.name + " case");
+    el.className = "cf-case"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", c.name + " campaign");
     el.innerHTML = caseHTML(c, i);
     const from = card.firstElementChild.getBoundingClientRect();
     if (!instant && !reduceMotion) setRect(el, from, "22px");
@@ -559,6 +558,7 @@ schedulePaint();
       film.muted = !film.muted; if (!film.muted) { const q = film.play(); if (q) q.catch(() => {}); }
       snd.setAttribute("aria-pressed", String(!film.muted)); snd.setAttribute("aria-label", film.muted ? "Turn sound on" : "Mute");
     });
+    el.querySelector(".cf-film").addEventListener("click", () => snd.click());   // tap anywhere on the film = sound on/off
     el.querySelector(".cf-x").addEventListener("click", () => closeCase());
     el.querySelector(".cf-cta").addEventListener("click", (e) => { e.preventDefault(); closeCase(true); setTimeout(() => document.getElementById("contact").scrollIntoView({ behavior: "smooth" }), 80); });
     el.querySelector(".cf-next").addEventListener("click", (e) => { e.preventDefault(); const n = +e.currentTarget.dataset.next; closeCase(true); openCase(n, true); });

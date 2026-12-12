@@ -384,9 +384,12 @@ main { position: relative; z-index: 3; }
 .cf-case.full .cf-rise { opacity: 1; transform: none; }
 .cf-case.full .cf-d1 { transition-delay: .35s; } .cf-case.full .cf-d2 { transition-delay: .45s; }
 .cf-body { width: min(100%, 640px); margin: 0 auto; padding-bottom: 4svh; }
-.cf-film { position: relative; height: 76svh; }
-.cf-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cf-film::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.cf-film {
+  /* the whole film, never cropped: its own shape, as big as fits under the buttons */
+  position: relative; cursor: pointer; display: flex; justify-content: center; background: #000;
+  padding-top: 72px; height: min(calc(72px + 100vw / var(--ar)), 100svh);
+}
+.cf-film video { height: 100%; width: auto; max-width: 100%; aspect-ratio: var(--ar); object-fit: contain; display: block; }
 .cf-head { padding: 2svh 6vw 0; }
 .cf-head .cf-mono { color: var(--muted); }
 .cf-head h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(36px, 10vw, 52px); letter-spacing: -.035em; line-height: 1; }
@@ -423,8 +426,8 @@ main { position: relative; z-index: 3; }
   .cf-card:hover .cf-open { background: var(--text); color: #06110a; transform: rotate(45deg); }
 
   .cf-body { width: 100%; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: start; padding-bottom: 0; }
-  .cf-film { position: sticky; top: 0; height: 100vh; }
-  .cf-film::after { inset: 0 0 0 auto; width: 30%; height: auto; background: linear-gradient(90deg, transparent, var(--bg)); }
+  .cf-film { position: sticky; top: 0; height: 100vh; padding: 80px 32px 32px; align-items: center; background: var(--bg); }
+  .cf-film video { height: auto; max-height: 100%; width: auto; max-width: 100%; border-radius: 18px; }
   .cf-content { padding: 14vh 0 0; min-width: 0; }
   .cf-head { padding: 0 6vw 0 4vw; max-width: 760px; }
   .cf-head h3 { font-size: clamp(56px, 6vw, 96px); }
