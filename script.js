@@ -8,6 +8,8 @@
 //   aspect          – width / height of the video; the frame animates to this shape
 //   poster          – first frame; backdrop – small blurred image (fallback fill while resizing)
 const HERO_VIDEOS = [
+  { label: "Vacier – jewellery", aspect: 9 / 16, src: "assets/videos/hero-vacier.mp4", srcMobile: "assets/videos/hero-vacier-m.mp4",
+    poster: "assets/videos/hero-vacier.jpg",    backdrop: "assets/videos/hero-vacier-blur.jpg" },
   { label: "Cascalia – watches", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
     poster: "assets/videos/hero-cascalia.jpg",  backdrop: "assets/videos/hero-cascalia-blur.jpg" },
   { label: "Pedl – courier app", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
@@ -16,8 +18,8 @@ const HERO_VIDEOS = [
     poster: "assets/videos/hero-autoskola.jpg", backdrop: "assets/videos/hero-autoskola-blur.jpg" },
 ];
 // Which one plays first (index in HERO_VIDEOS)
-const HERO_START_DESKTOP = 0; // Cascalia
-const HERO_START_MOBILE = 0;  // Cascalia
+const HERO_START_DESKTOP = 0; // Vacier
+const HERO_START_MOBILE = 0;  // Vacier
 
 // Past ads shown in the moving strips (3:4 portrait, short muted loops).
 //   src       – desktop file (480×640)
@@ -29,13 +31,13 @@ const clip = (n) => ({ src: `assets/videos/ad-${n}.mp4`, srcMobile: `assets/vide
 // v = version tag; bump it when you replace a file with the same name (busts browser caches)
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
+  { label: "Vacier – jewellery",  ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
   { label: "Cascalia – watches",  ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle – Wood Cabin", ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
   { label: "Coffee roaster", ...clip("02") },
   { label: "Pivo Dva – beer", ...real("pivo", 3), wide: true }, // real ad, 16:9 → wide tile
   { label: "Pedl – courier app", ...real("pedl") },       // real ad
-  { label: "Cozy morning",   ...clip("06") },
   { label: "Candle – scents",    ...real("candle-2") },  // real ad
   { label: "Pet shop",       ...clip("07") },
   { label: "Pet food",       ...clip("08") },
