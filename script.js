@@ -341,7 +341,7 @@ function schedulePaint() {
 
 // ---------- Build strips ----------
 // phones: only the hero strip; desktop/tablet: the two crossing strips
-const tracks = [...document.querySelectorAll(phoneLayout ? ".hero-strip .track" : ".work .track")];
+const tracks = [...document.querySelectorAll(phoneLayout ? ".hero-strips .track" : ".work .track")];
 const work = document.getElementById("work");
 
 function makeTile(ad, { video, mobile }) {
@@ -372,13 +372,18 @@ function makeTile(ad, { video, mobile }) {
 }
 
 if (phoneLayout) {
-  /* PHONE HERO STRIP: one row, self-running CSS loop, every ad once (duplicated for a seamless loop) */
+  /* PHONE HERO STRIPS: front row + a smaller, darker back row tilted the other way.
+     Self-running CSS loops, every ad once (duplicated for a seamless loop); the back row
+     starts halfway through the list so the two never show the same ad side by side. */
+  const half = Math.ceil(ADS.length / 2);
   tracks.forEach((t) => {
+    const back = !!t.closest(".hero-strip-back");
+    const list = back ? ADS.slice(half).concat(ADS.slice(0, half)) : ADS;
     const frag = document.createDocumentFragment();
-    [0, 1].forEach(() => ADS.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
+    [0, 1].forEach(() => list.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
     t.appendChild(frag);
   });
-  const hs = document.querySelector(".hero-strip");
+  const hs = document.querySelector(".hero-strips");
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => hs.classList.toggle("in-view", e.isIntersecting)).observe(hs);
   else hs.classList.add("in-view");
 } else if (isLite) {
