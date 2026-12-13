@@ -189,7 +189,7 @@ main { position: relative; z-index: 3; }
   .headline .line + .line { font-size: inherit; letter-spacing: -0.01em; }
   .hero-sub { display: none; }
   /* one horizontal strip, edge to edge */
-  .hero-strips { display: block; position: relative; width: 100vw; margin: 7svh 0 0 -9vw; }
+  .hero-strips { display: block; position: relative; width: 100vw; margin: 7svh 0 0; align-self: center; }
   .hero-strip { position: relative; overflow: hidden; }
   .hero-strip .track { display: flex; width: max-content; gap: 0; animation: strip-ltr 50s linear infinite; }
   .hero-strips:not(.in-view) .track { animation-play-state: paused; }
