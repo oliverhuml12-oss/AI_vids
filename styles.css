@@ -190,15 +190,17 @@ main { position: relative; z-index: 3; }
   .hero-sub { display: none; }
   /* two crossing strips: the main one in front, a smaller, darker one behind tilted the other way */
   .hero-strips { display: block; position: relative; width: 100vw; margin: 7svh 0 0 -9vw; }
-  .hero-strip { position: relative; z-index: 2; transform: rotate(-5deg); overflow: hidden; }
-  .hero-strip-back { position: absolute; left: -4vw; right: -4vw; top: 50%; z-index: 1; transform: translateY(-88%) rotate(9deg); overflow: hidden; }
+  /* wider than the screen so its tilted ends sit off-screen (no slanted cut at the edges) */
+  .hero-strip { position: relative; z-index: 2; margin: 0 -10vw; transform: rotate(-5deg); overflow: hidden; }
+  /* crosses behind on the left, pops out below the main strip towards the bottom right */
+  .hero-strip-back { position: absolute; left: -12vw; right: -12vw; top: 50%; z-index: 1; transform: translateY(-22%) rotate(9deg); overflow: hidden; }
   .hero-strip .track { display: flex; width: max-content; gap: 0; animation: strip-ltr 50s linear infinite; }
   .hero-strip-back .track { display: flex; width: max-content; gap: 0; animation: strip-rtl 66s linear infinite; }
   .hero-strips:not(.in-view) .track { animation-play-state: paused; }
   .hero-strip-back .track .ad, .hero-strip-back .track .ad.wide {
     width: 17vw; height: min(33vw, 18svh); aspect-ratio: auto; margin-right: 3vw; border-radius: 9px;
   }
-  .hero-strip-back .ad::after { content: ""; position: absolute; inset: 0; background: rgba(4, 6, 5, .55); }
+  .hero-strip-back .ad::after { content: ""; position: absolute; inset: 0; background: rgba(4, 6, 5, .72); }
   /* tall tiles; every ad cropped to the same shape here (wide ones too) */
   .hero-strip .track .ad, .hero-strip .track .ad.wide {
     width: 26vw; height: min(51vw, 27svh); aspect-ratio: auto;
