@@ -5,7 +5,7 @@ Static one-page site (HTML + CSS + JS, no build step). Open `index.html` in a br
 ## Swap in real content
 Everything lives at the top of `script.js`:
 
-- **Hero**: headline (rotating phrase), short info and two CTAs on the left, vertical video reel on the right (phones use layout D: big headline, two crossing ad strips (a smaller, darker one behind) and the button in the first screen, then the info boxes, then the case studies; no big video player and no crossing strips). Copy lives in `index.html` (`.hero-copy`).
+- **Hero**: headline (rotating phrase), short info and two CTAs on the left, vertical video reel on the right (phones use layout D: big headline, one horizontal ad strip and the button in the first screen, then the info boxes, then the case studies; no big video player and no crossing strips). Copy lives in `index.html` (`.hero-copy`).
 - **Hero reel** (vertical videos only): `HERO_VIDEOS` in `script.js` (desktop + phone files with audio, a poster and a small blurred backdrop each). `HERO_START_DESKTOP` / `HERO_START_MOBILE` pick which one plays first; the arrows switch. It autoplays muted (browsers block autoplay with sound) and tries with sound first. Videos play in sequence and loop (each moves on when it ends); the arrows switch manually. The bottom-right button toggles sound, and the visitor's first click, tap or key press anywhere turns sound on. The frame takes each video's shape (`aspect`) and animates between shapes when switching.
 - `ADS`: the past ads in the two moving strips. Add a `src` such as `assets/videos/candle.mp4` to each one. Use 3:4 portrait MP4s and keep them short and small (under ~3 MB). They play muted on a loop, and only while they're on screen.
 

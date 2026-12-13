@@ -372,15 +372,10 @@ function makeTile(ad, { video, mobile }) {
 }
 
 if (phoneLayout) {
-  /* PHONE HERO STRIPS: front row + a smaller, darker back row tilted the other way.
-     Self-running CSS loops, every ad once (duplicated for a seamless loop); the back row
-     starts halfway through the list so the two never show the same ad side by side. */
-  const half = Math.ceil(ADS.length / 2);
+  /* PHONE HERO STRIP: one horizontal row, self-running CSS loop, every ad once (duplicated for a seamless loop) */
   tracks.forEach((t) => {
-    const back = !!t.closest(".hero-strip-back");
-    const list = back ? ADS.slice(half).concat(ADS.slice(0, half)) : ADS;
     const frag = document.createDocumentFragment();
-    [0, 1].forEach(() => list.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
+    [0, 1].forEach(() => ADS.forEach((ad) => frag.appendChild(makeTile(ad, { video: true, mobile: true }))));
     t.appendChild(frag);
   });
   const hs = document.querySelector(".hero-strips");
