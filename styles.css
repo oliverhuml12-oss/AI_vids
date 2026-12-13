@@ -191,9 +191,11 @@ main { position: relative; z-index: 3; }
   /* two crossing strips: the main one in front, a smaller, darker one behind tilted the other way */
   .hero-strips { display: block; position: relative; width: 100vw; margin: 7svh 0 0 -9vw; }
   /* wider than the screen so its tilted ends sit off-screen (no slanted cut at the edges) */
-  .hero-strip { position: relative; z-index: 2; margin: 0 -10vw; transform: rotate(-5deg); overflow: hidden; }
+  .hero-strip { position: relative; z-index: 2; margin: 0 -10vw; transform: rotate(-5deg); overflow: hidden;
+    /* the main strip casts a soft shadow down onto the back strip (static, the tiles move inside) */
+    box-shadow: 0 30px 38px -6px rgba(0, 0, 0, .85), 0 60px 70px -10px rgba(0, 0, 0, .55); }
   /* crosses behind on the left, pops out below the main strip towards the bottom right */
-  .hero-strip-back { position: absolute; left: -12vw; right: -12vw; top: 50%; z-index: 1; transform: translateY(-22%) rotate(9deg); overflow: hidden; }
+  .hero-strip-back { position: absolute; left: -12vw; right: -12vw; top: 50%; z-index: 1; transform: translateY(-6%) rotate(9deg); overflow: hidden; }
   .hero-strip .track { display: flex; width: max-content; gap: 0; animation: strip-ltr 50s linear infinite; }
   .hero-strip-back .track { display: flex; width: max-content; gap: 0; animation: strip-rtl 66s linear infinite; }
   .hero-strips:not(.in-view) .track { animation-play-state: paused; }
