@@ -10,6 +10,8 @@
 const HERO_VIDEOS = [
   { label: "Jewellery brand – New Year ad set", aspect: 9 / 16, src: "assets/videos/hero-vacier.mp4", srcMobile: "assets/videos/hero-vacier-m.mp4",
     poster: "assets/videos/hero-vacier.jpg",    backdrop: "assets/videos/hero-vacier-blur.jpg" },
+  { label: "Handbag brand – city ad set", aspect: 9 / 16, src: "assets/videos/hero-handbag.mp4", srcMobile: "assets/videos/hero-handbag-m.mp4",
+    poster: "assets/videos/hero-handbag.jpg",   backdrop: "assets/videos/hero-handbag-blur.jpg" },
   { label: "Watchmaker – launch campaign", aspect: 9 / 16, src: "assets/videos/hero-cascalia.mp4", srcMobile: "assets/videos/hero-cascalia-m.mp4",
     poster: "assets/videos/hero-cascalia.jpg",  backdrop: "assets/videos/hero-cascalia-blur.jpg" },
   { label: "Courier app – recruitment ad set", aspect: 3 / 4, src: "assets/videos/hero-pedl.mp4", srcMobile: "assets/videos/hero-pedl-m.mp4",
@@ -31,6 +33,7 @@ const HERO_START_MOBILE = 0;  // jewellery brand
 const real = (name, v) => { const q = v ? `?v=${v}` : ""; return { src: `assets/videos/${name}.mp4${q}`, srcMobile: `assets/videos/${name}-m.mp4${q}`, poster: `assets/videos/${name}.jpg${q}` }; };
 const ADS = [
   { label: "Jewellery brand",     ...real("vacier") },    // real ad (9:16, cropped to the tile shape)
+  { label: "Handbag brand",       ...real("handbag") },   // real ad (9:16, cropped to the tile shape)
   { label: "Watchmaker",          ...real("cascalia") },  // real ad (9:16, cropped to the tile shape)
   { label: "Candle brand",        ...real("candle-1") },  // real ad
   { label: "Driving school", ...real("autoskola") },       // real ad
@@ -52,18 +55,18 @@ const CASE_STUDIES = [
     tag: "A New Year's ad set for men's jewellery.",
     brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
     stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg`) },
+  { name: "Handbag brand", aspect: 9 / 16, backdrop: "assets/videos/hero-handbag-blur.jpg",
+    loop: "assets/videos/handbag.mp4", loopMobile: "assets/videos/handbag-m.mp4",
+    film: "assets/videos/hero-handbag.mp4", filmMobile: "assets/videos/hero-handbag-m.mp4", poster: "assets/videos/hero-handbag.jpg",
+    tag: "A city ad set for a leather handbag.",
+    brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>What we made:</b> a 20-second vertical film that goes from the shop to the street and ends on the line “Made to be seen”, plus stills for the ad set.",
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/handbag-${i}.jpg`) },
   { name: "Watchmaker", aspect: 9 / 16, backdrop: "assets/videos/hero-cascalia-blur.jpg",
     loop: "assets/videos/cascalia.mp4", loopMobile: "assets/videos/cascalia-m.mp4",
     film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
     tag: "A launch campaign with quiet luxury.",
     brief: "<b>The brief:</b> a launch campaign for a young watchmaker that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
     stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg`) },
-  { name: "Courier app", aspect: 3 / 4, backdrop: "assets/videos/hero-pedl-blur.jpg",
-    loop: "assets/videos/pedl.mp4", loopMobile: "assets/videos/pedl-m.mp4",
-    film: "assets/videos/hero-pedl.mp4", filmMobile: "assets/videos/hero-pedl-m.mp4", poster: "assets/videos/hero-pedl.jpg",
-    tag: "A recruitment ad set for riders.",
-    brief: "<b>The brief:</b> a recruitment campaign for a courier app. Show the life, not the job. <b>What we made:</b> an 18-second ad with the app screens built into the story, plus stills for the ad set.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/pedl-${i}.jpg`) },
 ];
 
 /* ========================================================= */
