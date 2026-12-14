@@ -66,7 +66,7 @@ const CASE_STUDIES = [
     film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
     tag: "A launch campaign with quiet luxury.",
     brief: "<b>The brief:</b> a launch campaign for a young watchmaker that wanted to feel heritage-old, without a set, a car hire or a London shoot. <b>What we made:</b> an 11-second vertical film, three hooks and a set of stills for the ad set.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg?v=2`) },
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/cascalia-${i}.jpg?v=3`) },
 ];
 
 /* ========================================================= */
