@@ -54,7 +54,7 @@ const CASE_STUDIES = [
     film: "assets/videos/hero-vacier.mp4", filmMobile: "assets/videos/hero-vacier-m.mp4", poster: "assets/videos/hero-vacier.jpg",
     tag: "A New Year's ad set for men's jewellery.",
     brief: "<b>The brief:</b> a New Year's sale ad set for a brand selling men's jewellery. Announce the sale without making the pieces feel discounted. <b>What we made:</b> a 16-second vertical film that ends on the sale card, plus stills for the campaign.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg?v=2`) },
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/vacier-${i}.jpg?v=3`) },
   { name: "Handbag brand", aspect: 9 / 16, backdrop: "assets/videos/hero-handbag-blur.jpg",
     loop: "assets/videos/handbag.mp4", loopMobile: "assets/videos/handbag-m.mp4",
     film: "assets/videos/hero-handbag.mp4", filmMobile: "assets/videos/hero-handbag-m.mp4", poster: "assets/videos/hero-handbag.jpg",
