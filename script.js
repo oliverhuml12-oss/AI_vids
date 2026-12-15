@@ -60,7 +60,7 @@ const CASE_STUDIES = [
     film: "assets/videos/hero-handbag.mp4", filmMobile: "assets/videos/hero-handbag-m.mp4", poster: "assets/videos/hero-handbag.jpg",
     tag: "A city ad set for a leather handbag.",
     brief: "<b>The brief:</b> a campaign for a brand selling leather handbags. Show the bag as part of a confident city life, not as a product on a table. <b>What we made:</b> a 20-second vertical film that goes from the shop to the street and ends on the line “Made to be seen”, plus stills for the ad set.",
-    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/handbag-${i}.jpg`) },
+    stills: [1, 2, 3, 4, 5].map((i) => `assets/cases/handbag-${i}.jpg?v=2`) },
   { name: "Watchmaker", aspect: 9 / 16, backdrop: "assets/videos/hero-cascalia-blur.jpg",
     loop: "assets/videos/cascalia.mp4", loopMobile: "assets/videos/cascalia-m.mp4",
     film: "assets/videos/hero-cascalia.mp4", filmMobile: "assets/videos/hero-cascalia-m.mp4", poster: "assets/videos/hero-cascalia.jpg",
