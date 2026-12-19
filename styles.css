@@ -329,6 +329,11 @@ main { position: relative; z-index: 3; }
   .wwd-skip { margin-top: 120px; }
 }
 
+.wwd-item.promise { --word: clamp(46px, 12.5vw, 112px); margin-bottom: 56px; }
+.wwd-item.promise .wwd-word { line-height: .94; letter-spacing: -.04em; max-width: 11ch; }
+.wwd-next { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--green); }
+@media (min-width: 821px) { .wwd-item.promise { --word: clamp(72px, 7.6vw, 120px); margin-bottom: 72px; } .wwd-item.promise .wwd-word { max-width: 13ch; } }
+
 /* ---------- Contact: one line and an inquiry form ---------- */
 .contact { margin-top: 120px; display: flex; flex-direction: column; gap: 40px; }
 .contact-head h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(42px, 11.5vw, 104px); line-height: .95; letter-spacing: -.045em; }
